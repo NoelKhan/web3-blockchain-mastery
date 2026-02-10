@@ -1,0 +1,56 @@
+# Web3 & Blockchain Mastery specific
+
+# Build artifacts
+artifacts/
+cache/
+typechain-types/
+out/
+
+# Node modules
+node_modules/
+package-lock.json
+
+# Environment and credentials (NEVER commit!)
+.env
+.env.local
+.secret
+*.key
+*.keystore
+mnemonic.txt
+
+# Deployment records
+deployments/
+*.deployment
+
+# IPFS
+.ipfs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Brownie
+build/
+reports/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Hardhat
+coverage/
+coverage.json

@@ -1,0 +1,47 @@
+#Web3 &Blockchain Mastery
+#Python tools for blockchain development and Web3 integration
+
+#Core dependencies
+numpy >= 1.24.0 pandas >= 2.0.0 matplotlib >= 3.7.0
+
+#Blockchain
+    web3 >= 6.11.0 #Web3.py - Ethereum eth - account >=
+    0.10.0 #Ethereum accounts
+            eth -
+        utils >=
+    2.3.0
+
+#Smart contract interaction
+        py -
+        solc - x >=
+    2.0.0 #Solidity compiler
+        brownie >= 1.19.0 #Smart contract framework
+
+#IPFS
+                       ipfshttpclient >= 0.8.0 #IPFS client
+
+#Cryptography
+                                             cryptography >= 41.0.0 pycryptodome >= 3.19.0
+
+#API frameworks
+    flask >= 3.0.0 fastapi >= 0.104.0 uvicorn >= 0.24.0
+
+#Database
+    sqlalchemy >= 2.0.0 redis >= 5.0.0
+
+#Data visualization
+    seaborn >= 0.12.0 plotly >= 5.17.0
+
+#Testing
+    pytest >= 7.4.0 pytest - asyncio >=
+    0.21.0
+
+#Utilities
+    pyyaml >= 6.0.1 python - dotenv >=
+    1.0.0 requests >= 2.31.0
+
+#Note : For complete Web3 development:
+#- Hardhat : npm install -- save - dev hardhat
+#- Foundry : https: //book.getfoundry.sh/
+#- Ganache : npm install - g ganache
+#- MetaMask : Browser extension
