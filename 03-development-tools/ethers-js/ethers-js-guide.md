@@ -1,6 +1,7 @@
 # Ethers.js & Web3 Frontend Integration
 
 ## Table of Contents
+
 1. [Introduction to Ethers.js](#introduction)
 2. [Setup & Installation](#setup)
 3. [Providers & Signers](#providers-signers)

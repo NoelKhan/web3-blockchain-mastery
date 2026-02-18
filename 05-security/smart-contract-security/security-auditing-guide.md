@@ -1,6 +1,7 @@
 # Smart Contract Security & Auditing Complete Guide
 
 ## Table of Contents
+
 - [Introduction to Smart Contract Security](#introduction-to-smart-contract-security)
 - [Common Vulnerabilities](#common-vulnerabilities)
 - [Reentrancy Attacks](#reentrancy-attacks)
@@ -26,6 +27,7 @@
 ### Why Security Matters
 
 Smart contracts are:
+
 - **Immutable**: Cannot be modified after deployment
 - **Financial**: Often control large amounts of money
 - **Public**: Code and state visible to everyone
@@ -1143,11 +1145,13 @@ contract SecureTransfer {
 ### Slither
 
 **Installation:**
+
 ```bash
 pip3 install slither-analyzer
 ```
 
 **Usage:**
+
 ```bash
 # Analyze contract
 slither contracts/MyContract.sol
@@ -1166,6 +1170,7 @@ slither contracts/MyContract.sol --exclude naming-convention
 ```
 
 **Common Detectors:**
+
 ```
 High Severity:
 - reentrancy-eth: Reentrancy vulnerabilities
@@ -1185,6 +1190,7 @@ Low Severity:
 ```
 
 **Example Configuration (.slither.json):**
+
 ```json
 {
   "detectors_to_exclude": [
@@ -1202,11 +1208,13 @@ Low Severity:
 ### Mythril
 
 **Installation:**
+
 ```bash
 pip3 install mythril
 ```
 
 **Usage:**
+
 ```bash
 # Analyze contract
 myth analyze contracts/MyContract.sol
@@ -1225,6 +1233,7 @@ myth analyze contracts/MyContract.sol --transaction-count 3
 ```
 
 **Example Output:**
+
 ```
 ==== Integer Overflow ====
 SWC ID: 101
@@ -1243,11 +1252,13 @@ The addition or multiplication may result in a value higher than the maximum rep
 ### Manticore
 
 **Installation:**
+
 ```bash
 pip3 install manticore
 ```
 
 **Usage:**
+
 ```python
 from manticore.ethereum import ManticoreEVM
 
@@ -1276,6 +1287,7 @@ for state in m.ready_states:
 ### Echidna (Fuzzing)
 
 **Installation:**
+
 ```bash
 brew install echidna  # macOS
 # or
@@ -1283,6 +1295,7 @@ docker pull trailofbits/echidna
 ```
 
 **Property Testing:**
+
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -1311,6 +1324,7 @@ contract TestToken {
 ```
 
 **Configuration (echidna.yaml):**
+
 ```yaml
 testMode: property
 testLimit: 10000
@@ -1320,6 +1334,7 @@ format: text
 ```
 
 **Run Echidna:**
+
 ```bash
 echidna-test contracts/TestToken.sol --contract TestToken --config echidna.yaml
 ```
@@ -1331,6 +1346,7 @@ echidna-test contracts/TestToken.sol --contract TestToken --config echidna.yaml
 ### Certora Prover
 
 **Specification (.spec file):**
+
 ```
 methods {
     balanceOf(address) returns uint256 envfree

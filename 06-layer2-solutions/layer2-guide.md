@@ -1,6 +1,7 @@
 # Layer 2 Solutions: Optimistic & ZK Rollups Complete Guide
 
 ## Table of Contents
+
 - [Introduction to Layer 2 Scaling](#introduction-to-layer-2-scaling)
 - [L2 Architecture](#l2-architecture)
 - [Optimistic Rollups](#optimistic-rollups)
@@ -90,11 +91,13 @@ Layer 2 Solutions
 **Where transaction data is stored:**
 
 1. **On-chain (rollups)**
+
    - All transaction data posted to L1
    - Full security inheritance
    - Higher cost
 
 2. **Off-chain (validiums)**
+
    - Data stored off-chain
    - Lower cost
    - Reduced security
@@ -211,6 +214,7 @@ contract OptimisticRollup {
 ### Deploying to Optimism
 
 **Hardhat Configuration:**
+
 ```javascript
 // hardhat.config.js
 require("@nomiclabs/hardhat-ethers");
@@ -249,6 +253,7 @@ module.exports = {
 ```
 
 **Deploy Script:**
+
 ```javascript
 // scripts/deploy-optimism.js
 const { ethers } = require("hardhat");
@@ -373,6 +378,7 @@ async function bridgeToken(tokenAddress, amount) {
 ### Deploying to Arbitrum
 
 **Hardhat Configuration:**
+
 ```javascript
 // hardhat.config.js
 module.exports = {
@@ -400,6 +406,7 @@ module.exports = {
 ### Arbitrum-Specific Features
 
 **Retryable Tickets (L1→L2):**
+
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -446,6 +453,7 @@ contract L1ToL2Messenger {
 ```
 
 **L2→L1 Messages:**
+
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -562,12 +570,14 @@ async function withdrawETH(amount) {
 ### Deploying to zkSync
 
 **Install zkSync CLI:**
+
 ```bash
 npm install -g @matterlabs/hardhat-zksync-solc
 npm install -g @matterlabs/hardhat-zksync-deploy
 ```
 
 **Hardhat Configuration:**
+
 ```javascript
 // hardhat.config.js
 require("@matterlabs/hardhat-zksync-deploy");
@@ -600,6 +610,7 @@ module.exports = {
 ```
 
 **Deploy Script:**
+
 ```javascript
 // deploy/deploy-zksync.js
 const { Deployer } = require("@matterlabs/hardhat-zksync-deploy");
@@ -632,6 +643,7 @@ main()
 ### zkSync-Specific Features
 
 **Account Abstraction:**
+
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -696,6 +708,7 @@ contract CustomAccount is IAccount {
 ```
 
 **Paymaster (Gasless Transactions):**
+
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -819,6 +832,7 @@ starkli declare target/dev/my_project_Counter.sierra.json \
 - Polygon ecosystem integration
 
 **Hardhat Configuration:**
+
 ```javascript
 module.exports = {
     solidity: "0.8.20",
@@ -1186,6 +1200,7 @@ async function migrateState(l1Contract, l2Contract) {
 ### Cost Comparison
 
 **Typical ERC20 Transfer:**
+
 ```
 Ethereum L1:  $5-50
 Optimism:     $0.10-0.50

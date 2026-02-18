@@ -5,6 +5,7 @@
 ## What is Yield Farming?
 
 Deploying crypto assets across DeFi protocols to maximize returns through:
+
 - Lending interest
 - Trading fees (liquidity provision)
 - Protocol token rewards

@@ -570,6 +570,7 @@ console.log("Proof:", proof);
 ## 5. Practice Exercises
 
 ### Exercise 1: Hash Collision Exploration
+
 ```javascript
 // Try to understand hash properties
 // Can you find two inputs that produce the same first 4 bytes of hash?
@@ -599,12 +600,14 @@ function findPartialCollision() {
 ```
 
 ### Exercise 2: Implement Simple Signature Verification
+
 Create a contract that:
 1. Stores a message
 2. Allows owner to authorize addresses via signature
 3. Authorized addresses can call a protected function
 
 ### Exercise 3: Build a Merkle Whitelist
+
 Create a system that:
 1. Generates Merkle tree from whitelist
 2. Contract verifies membership

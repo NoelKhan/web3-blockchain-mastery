@@ -413,12 +413,14 @@ contract MEVProtection {
 ## Resources
 
 ### Tools
+
 - [Flashbots](https://docs.flashbots.net/) - MEV protection & extraction
 - [MEV-Boost](https://github.com/flashbots/mev-boost) - PBS implementation
 - [Eigenphi](https://eigenphi.io/) - MEV data explorer
 - [Zeromev](https://zeromev.org/) - MEV dashboard
 
 ### Reading
+
 - [Flashbots Research](https://writings.flashbots.net/)
 - [MEV Wiki](https://www.mev.wiki/)
 - [Paradigm MEV Research](https://www.paradigm.xyz/writing)

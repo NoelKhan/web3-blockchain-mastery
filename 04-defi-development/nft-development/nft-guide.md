@@ -1,6 +1,7 @@
 # NFT Development: ERC721 & ERC1155 Complete Guide
 
 ## Table of Contents
+
 - [Introduction to NFTs](#introduction-to-nfts)
 - [ERC721 Standard](#erc721-standard)
 - [ERC721 Implementation](#erc721-implementation)
@@ -411,6 +412,7 @@ contract IPFSMetadataNFT is ERC721, Ownable {
 ```
 
 **IPFS Metadata JSON Format:**
+
 ```json
 {
   "name": "Cool NFT #1",
@@ -1524,6 +1526,7 @@ contract OpenSeaNFT is ERC721URIStorage, ERC2981, Ownable {
 ```
 
 **Contract Metadata (contractURI):**
+
 ```json
 {
   "name": "My NFT Collection",

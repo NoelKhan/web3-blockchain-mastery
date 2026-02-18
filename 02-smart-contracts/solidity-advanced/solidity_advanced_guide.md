@@ -680,12 +680,15 @@ contract CloneFactory {
 ## 5. Practice Exercises
 
 ### Exercise 1: Implement Multi-Sig Wallet
+
 Create a contract requiring multiple signatures for transactions.
 
 ### Exercise 2: Create Upgradeable Token
+
 Implement a token using the proxy pattern that can be upgraded.
 
 ### Exercise 3: Gas Golf Challenge
+
 Optimize a given contract to use minimum gas.
 
 ---

@@ -5,6 +5,7 @@
 ## Overview
 
 Build a ZK app that:
+
 - Proves membership without revealing identity
 - Uses Circom for circuits
 - Generates & verifies proofs on-chain

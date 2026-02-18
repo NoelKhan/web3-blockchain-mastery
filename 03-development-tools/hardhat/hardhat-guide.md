@@ -1,6 +1,7 @@
 # Hardhat Development Environment: Complete Guide
 
 ## Table of Contents
+
 1. [Introduction to Hardhat](#introduction)
 2. [Project Setup](#setup)
 3. [Smart Contract Development](#development)
@@ -812,6 +813,7 @@ npx hardhat coverage
 ```
 
 Generates coverage report:
+
 ```
 File            |  % Stmts | % Branch |  % Funcs |  % Lines |
 ----------------|----------|----------|----------|----------|

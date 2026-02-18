@@ -50,6 +50,7 @@ npm install dotenv
 ### Configure Environment
 
 Create `.env` file:
+
 ```bash
 # Get free API keys from:
 # - Alchemy: https://alchemy.com
@@ -61,6 +62,7 @@ ETHERSCAN_API_KEY=your_etherscan_key
 ```
 
 Update `hardhat.config.ts`:
+
 ```typescript
 import { HardhatUserConfig } from "hardhat/config";
 import "@nomicfoundation/hardhat-toolbox";
@@ -341,6 +343,7 @@ console.log("Transfer complete!");
 ## 🎉 Congratulations!
 
 You've successfully:
+
 - ✅ Set up a development environment
 - ✅ Written an ERC-20 token contract
 - ✅ Written and passed tests
@@ -353,13 +356,16 @@ You've successfully:
 ## Next Steps
 
 1. **Add more features:**
+
    - Token cap (maximum supply)
    - Pausable transfers
    - Permit (gasless approvals)
 
 2. **Try the next project:**
+
    - [NFT Minting](../nft-minting/README.md)
 
 3. **Learn more:**
+
    - [Solidity Advanced](../../../02-smart-contracts/solidity-advanced/solidity_advanced_guide.md)
    - [Security Patterns](../../../02-smart-contracts/security-patterns/security_patterns_guide.md)

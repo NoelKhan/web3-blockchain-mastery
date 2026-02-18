@@ -1,6 +1,7 @@
 # DeFi Protocols: AMM & DEX Implementation
 
 ## Table of Contents
+
 1. [DeFi Fundamentals](#fundamentals)
 2. [Automated Market Makers (AMM)](#amm)
 3. [Uniswap V2 Deep Dive](#uniswap-v2)
@@ -1003,6 +1004,7 @@ contract FlashLoanArbitrage is IFlashLoanReceiver {
 ## 9. Complete DEX Implementation {#complete-dex}
 
 See the Solidity Advanced guide for the complete SimpleDEX implementation with:
+
 - Liquidity provision
 - Token swaps
 - Fee collection

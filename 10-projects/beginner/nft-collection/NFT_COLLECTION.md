@@ -142,6 +142,7 @@ ETHERSCAN_API_KEY=your_etherscan_api_key
 ```
 
 Get API keys:
+
 - **Alchemy**: [alchemy.com](https://www.alchemy.com) (free)
 - **Etherscan**: [etherscan.io/apis](https://etherscan.io/apis) (free)
 
@@ -547,6 +548,7 @@ npx hardhat test
 ```
 
 Expected output:
+
 ```
 MyNFT Contract
   Deployment
@@ -665,6 +667,7 @@ Create 10,000 of these (or use Hashlips generator).
 4. Copy the **CID** (IPFS hash), e.g., `QmXyz123...`
 
 Your images are now at:
+
 ```
 ipfs://QmXyz123.../0.png
 ipfs://QmXyz123.../1.png
@@ -701,6 +704,7 @@ console.log('Metadata updated!');
 ```
 
 Run:
+
 ```bash
 node updateMetadata.js
 ```
@@ -715,6 +719,7 @@ node updateMetadata.js
 4. Copy the **CID**, e.g., `QmAbc456...`
 
 Your metadata is now at:
+
 ```
 ipfs://QmAbc456.../0.json
 ipfs://QmAbc456.../1.json
@@ -726,6 +731,7 @@ ipfs://QmAbc456.../1.json
 ### Get Base URI
 
 Your base URI for the smart contract:
+
 ```
 ipfs://QmAbc456.../
 ```
@@ -793,6 +799,7 @@ npx hardhat run scripts/deploy.js --network sepolia
 ```
 
 Output:
+
 ```
 Deploying MyNFT contract...
 ✅ MyNFT deployed to: 0x123abc...
@@ -1439,6 +1446,7 @@ function handleAccountsChanged(accounts) {
 ### Update Contract Address
 
 In `app.js`, replace:
+
 ```javascript
 const CONTRACT_ADDRESS = "0xYourContractAddress";
 ```
@@ -1500,6 +1508,7 @@ console.log("Sale is now active!");
 **Options**:
 
 1. **Vercel** (easiest):
+
    ```bash
    npm install -g vercel
    cd frontend
@@ -1537,6 +1546,7 @@ console.log("Sale is now active!");
 ### Monitor Sales
 
 Check Etherscan for:
+
 - Mint transactions
 - Revenue (in contract balance)
 - Unique minters
@@ -1718,6 +1728,7 @@ function breed(uint256 tokenId1, uint256 tokenId2) external {
 **Congratulations!** 🎉 You've built a complete NFT collection from scratch!
 
 Next steps:
+
 - Launch on mainnet
 - Build community
 - Deliver roadmap

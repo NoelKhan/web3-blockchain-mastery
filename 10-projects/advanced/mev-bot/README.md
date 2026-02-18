@@ -5,6 +5,7 @@
 ## ⚠️ Disclaimer
 
 This is for **educational purposes only**. MEV extraction:
+
 - Is highly competitive
 - Requires significant capital
 - Can lose money

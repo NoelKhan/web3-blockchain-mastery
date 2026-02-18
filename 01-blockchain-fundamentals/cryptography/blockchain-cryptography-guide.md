@@ -1,6 +1,7 @@
 # Blockchain Cryptography: Complete Guide
 
 ## Table of Contents
+
 1. [Introduction to Cryptography](#introduction)
 2. [Hash Functions](#hash-functions)
 3. [Public Key Cryptography](#public-key-crypto)
@@ -1390,6 +1391,7 @@ function rotateKeys() {
 ## Conclusion
 
 Blockchain cryptography fundamentals:
+
 - **Hash Functions**: SHA-256 (Bitcoin), Keccak-256 (Ethereum)
 - **Public Key Crypto**: ECDSA on secp256k1 curve
 - **Digital Signatures**: Prove ownership without revealing private key

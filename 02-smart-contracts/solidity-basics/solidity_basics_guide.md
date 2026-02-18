@@ -793,19 +793,25 @@ contract SimpleToken {
 ## Practice Exercises
 
 ### Exercise 1: Counter Contract
+
 Create a contract with:
+
 - A counter that can be incremented/decremented
 - Only owner can reset to zero
 - Event emitted on each change
 
 ### Exercise 2: Simple Vault
+
 Create a contract where:
+
 - Users can deposit ETH
 - Users can withdraw their balance
 - Owner can pause withdrawals
 
 ### Exercise 3: Whitelist
+
 Create a contract with:
+
 - Owner can add/remove addresses from whitelist
 - Only whitelisted addresses can call protected function
 - Event emitted on whitelist changes

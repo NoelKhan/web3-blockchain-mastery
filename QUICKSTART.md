@@ -9,6 +9,7 @@ This guide will take you from zero to deploying your first smart contract and dA
 ## 🎯 What You'll Build Today
 
 By the end of today (8-10 hours), you'll have:
+
 - ✅ MetaMask wallet set up
 - ✅ Free testnet ETH
 - ✅ Your first smart contract deployed
@@ -26,6 +27,7 @@ By the end of today (8-10 hours), you'll have:
 1. Go to [metamask.io](https://metamask.io)
 2. Click "Download" → Install browser extension
 3. Create new wallet:
+
    - Create strong password
    - **CRITICAL**: Write down your 12-word seed phrase on paper
    - Store it safely - **NEVER share it with anyone!**
@@ -45,15 +47,18 @@ By the end of today (8-10 hours), you'll have:
 We'll use **Sepolia testnet** - it's free and perfect for learning.
 
 1. **Switch to Sepolia network**:
+
    - Click network dropdown (top left, says "Ethereum Mainnet")
    - Enable "Show test networks" in settings if needed
    - Select "Sepolia test network"
 
 2. **Get your address**:
+
    - Click your account name at top
    - Click to copy your address (starts with 0x...)
 
 3. **Get free testnet ETH from faucet**:
+
    - Go to: [sepoliafaucet.com](https://sepoliafaucet.com)
    - Or: [faucets.chain.link/sepolia](https://faucets.chain.link/sepolia)
    - Paste your address
@@ -72,17 +77,20 @@ This is free testnet ETH - worth $0, but works exactly like real ETH for learnin
 Let's send some ETH to experience how blockchain works.
 
 1. **Send to another address**:
+
    - Click "Send" in MetaMask
    - Paste this test address: `0x000000000000000000000000000000000000dEaD`
    - Amount: 0.001 ETH
    - Click "Next" → "Confirm"
 
 2. **Watch it happen**:
+
    - Transaction appears "Pending" (being mined)
    - Wait 15-30 seconds
    - Status changes to "Confirmed" ✅
 
 3. **Explore on Etherscan**:
+
    - Click the transaction in MetaMask
    - Click "View on block explorer"
    - You'll see: Block number, timestamp, gas used, transaction hash
@@ -101,6 +109,7 @@ Let's send some ETH to experience how blockchain works.
 Now let's set up for coding smart contracts.
 
 1. **Install Node.js** (if not already installed):
+
    ```bash
    # Check if installed
    node --version  # Should show v18+ or v20+
@@ -115,10 +124,12 @@ Now let's set up for coding smart contracts.
    ```
 
 2. **Install VS Code** (if not already installed):
+
    - Download from [code.visualstudio.com](https://code.visualstudio.com)
    - Install it
 
 3. **Install Solidity extension for VS Code**:
+
    - Open VS Code
    - Click Extensions (left sidebar)
    - Search "Solidity"
@@ -201,12 +212,14 @@ contract SimpleStorage {
 ```solidity
 pragma solidity ^0.8.20;  // Solidity version
 ```
+
 - Like saying "I need Python 3.8+"
 - Ensures compatibility
 
 ```solidity
 uint256 private favoriteNumber;
 ```
+
 - `uint256` = unsigned integer (0 to 2^256-1)
 - `private` = only accessible within this contract
 - Stored permanently on blockchain (costs gas to modify!)
@@ -214,6 +227,7 @@ uint256 private favoriteNumber;
 ```solidity
 function store(uint256 _favoriteNumber) public
 ```
+
 - `public` = anyone can call this function
 - Takes a number as input
 - Modifies state (costs gas to execute)
@@ -221,6 +235,7 @@ function store(uint256 _favoriteNumber) public
 ```solidity
 function retrieve() public view returns (uint256)
 ```
+
 - `view` = read-only, doesn't modify state
 - No gas cost! (reading is free)
 - Returns the stored number
@@ -228,6 +243,7 @@ function retrieve() public view returns (uint256)
 ```solidity
 event NumberUpdated(...)
 ```
+
 - Events are blockchain logs
 - Frontend applications can listen to these
 - Useful for notifications and tracking
@@ -307,11 +323,13 @@ describe("SimpleStorage", function () {
 ```
 
 **Run the tests**:
+
 ```bash
 npx hardhat test
 ```
 
 **You should see**:
+
 ```
 SimpleStorage
   ✔ Should start with favorite number as 0
@@ -335,9 +353,11 @@ Now let's deploy to Sepolia so the world can use it!
 1. Go to [alchemy.com](https://www.alchemy.com)
 2. Sign up (free)
 3. Create new app:
+
    - Name: "My First DApp"
    - Chain: Ethereum
    - Network: Sepolia
+
 4. Click "View Key" → Copy "HTTPS" URL
 
 **Step 2: Configure Hardhat**
@@ -406,6 +426,7 @@ module.exports = {
 ```
 
 Create `.gitignore`:
+
 ```
 node_modules/
 .env
@@ -448,6 +469,7 @@ npx hardhat run scripts/deploy.js --network sepolia
 ```
 
 **You'll see**:
+
 ```
 Deploying SimpleStorage contract...
 SimpleStorage deployed to: 0x1234567890abcdef...
@@ -712,6 +734,7 @@ Open http://localhost:3000
 - Display of current number on blockchain
 
 **Try it**:
+
 1. Click "Connect Wallet"
 2. Choose MetaMask
 3. Approve connection
@@ -728,17 +751,20 @@ Open http://localhost:3000
 In just one day, you've:
 
 ✅ **Set up complete Web3 environment**
+
 - MetaMask wallet
 - Development tools (Node, Hardhat, VS Code)
 - Testnet ETH for free
 
 ✅ **Written and deployed a smart contract**
+
 - Understood Solidity basics
 - Compiled contract to bytecode
 - Tested thoroughly
 - Deployed to public testnet
 
 ✅ **Built a full-stack dApp**
+
 - Next.js + TypeScript frontend
 - RainbowKit for wallet connection
 - Read from blockchain (free!)
@@ -746,6 +772,7 @@ In just one day, you've:
 - Handle transaction states
 
 ✅ **Understood key concepts**
+
 - How blockchain transactions work
 - What gas fees are
 - Events and logs
@@ -757,51 +784,63 @@ In just one day, you've:
 ## 🚀 Next Steps
 
 ### Today/Tomorrow (Easy Wins)
+
 1. **Modify the contract**:
+
    - Add a function to increment the number
    - Add a function to reset to zero
    - Add a mapping to store different numbers for different users
    
 2. **Improve the frontend**:
+
    - Add transaction history
    - Show gas estimates
    - Add more styling
    - Display connected wallet address
 
 3. **Deploy to multiple testnets**:
+
    - Try deploying to Goerli or Mumbai
    - Update hardhat.config.js with new networks
 
 ### This Week (Build Skills)
+
 1. **Build a token**:
+
    - Follow: `10-projects/beginner/simple-token/`
    - Create ERC20 token
    - Add minting and burning
    - Build UI to transfer tokens
 
 2. **Create an NFT**:
+
    - Follow: `10-projects/beginner/nft-minting/`
    - ERC721 contract
    - Upload images to IPFS
    - Build minting website
 
 3. **Learn more Solidity**:
+
    - Read: `02-smart-contracts/solidity-basics/`
    - Understand mappings, structs, modifiers
    - Practice with CryptoZombies
 
 ### This Month (Get Job-Ready)
+
 1. **Build 3-5 portfolio projects**:
+
    - Token, NFT, Simple DeFi protocol, Unique idea
    - Polish UI, write great READMEs
    - Deploy everything to testnet
 
 2. **Learn DeFi protocols**:
+
    - Study Uniswap V2 code
    - Build DEX clone
    - Understand liquidity pools
 
 3. **Start job search**:
+
    - Update LinkedIn "Learning Web3 Development"
    - Engage with Web3 Twitter
    - Apply to junior roles
@@ -811,6 +850,7 @@ In just one day, you've:
 ## 💡 Pro Tips
 
 ### Development Workflow
+
 ```bash
 # Always work in this order:
 1. Write contract in Solidity
@@ -823,6 +863,7 @@ In just one day, you've:
 ```
 
 ### Debugging
+
 - **Contract not deploying?** Check:
   - Enough testnet ETH in wallet?
   - Private key correct in .env?
@@ -836,6 +877,7 @@ In just one day, you've:
   - Wallet approved connection?
 
 ### Security
+
 - ⚠️ NEVER commit `.env` to GitHub
 - ⚠️ Use separate wallet for testing (not your real money)
 - ⚠️ Test on testnet extensively before mainnet
@@ -846,17 +888,20 @@ In just one day, you've:
 ## 📚 Resources
 
 ### Continue Learning
+
 - **Next lesson**: `01-blockchain-fundamentals/ethereum-deep-dive/`
 - **Solidity tutorial**: `02-smart-contracts/solidity-basics/`
 - **More projects**: `10-projects/beginner/`
 
 ### Documentation
+
 - [Solidity Docs](https://docs.soliditylang.org)
 - [Hardhat Docs](https://hardhat.org/docs)
 - [Wagmi Docs](https://wagmi.sh)
 - [RainbowKit Docs](https://rainbowkit.com)
 
 ### Communities
+
 - [r/ethdev](https://reddit.com/r/ethdev) - Ethereum developers
 - [Buildspace Discord](https://buildspace.so) - Project feedback
 - [Developer DAO](https://developerdao.com) - Web3 community

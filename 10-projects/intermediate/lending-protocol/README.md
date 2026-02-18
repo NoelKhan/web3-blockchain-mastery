@@ -5,6 +5,7 @@
 ## Overview
 
 Build a lending protocol with:
+
 - Supply/borrow assets
 - Interest rate model
 - Collateralization

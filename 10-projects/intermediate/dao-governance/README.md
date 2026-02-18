@@ -5,6 +5,7 @@
 ## Overview
 
 Build a DAO with:
+
 - Governance token with delegation
 - Proposal creation & voting
 - Timelock execution

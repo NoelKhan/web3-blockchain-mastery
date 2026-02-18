@@ -472,12 +472,14 @@ contract L2Aware {
 ## Resources
 
 ### Official Docs
+
 - [Optimism Docs](https://docs.optimism.io/)
 - [Arbitrum Docs](https://docs.arbitrum.io/)
 - [zkSync Docs](https://docs.zksync.io/)
 - [StarkNet Docs](https://docs.starknet.io/)
 
 ### Tools
+
 - [L2Beat](https://l2beat.com/) - L2 TVL and risk analysis
 - [l2fees.info](https://l2fees.info/) - Compare L2 fees
 - [Chainlist](https://chainlist.org/) - Add networks to wallet

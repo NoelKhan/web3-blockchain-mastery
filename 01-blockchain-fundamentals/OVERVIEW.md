@@ -9,6 +9,7 @@ Before writing any code, you need to deeply understand how blockchains work. Thi
 ## 🎯 Learning Objectives
 
 By the end of this module, you'll be able to:
+
 - ✅ Explain how Bitcoin and Ethereum work at a technical level
 - ✅ Understand cryptographic hash functions and digital signatures
 - ✅ Compare different consensus mechanisms (PoW, PoS, BFT)
@@ -38,6 +39,7 @@ By the end of this module, you'll be able to:
 - Address generation from public keys
 
 **Key Concepts**:
+
 ```
 Private Key → Public Key → Address
 (secret)     (derived)    (hash of public key)
@@ -73,6 +75,7 @@ Private Key → Public Key → Address
 - Used in enterprise blockchains and some Layer 2s
 
 **Comparison**:
+
 | Mechanism | Security | Speed | Energy | Decentralization |
 |-----------|----------|-------|--------|------------------|
 | PoW | ⭐⭐⭐⭐⭐ | ⭐⭐ | ❌ High | ⭐⭐⭐⭐⭐ |
@@ -159,6 +162,7 @@ Private Key → Public Key → Address
 - How to estimate gas for transactions
 
 **Gas Calculation**:
+
 ```
 Transaction Cost = Gas Used × Gas Price
 Example: 21,000 gas × 50 gwei = 0.00105 ETH
@@ -171,6 +175,7 @@ Example: 21,000 gas × 50 gwei = 0.00105 ETH
 - Gas costs: Storage >> Memory >> Calldata
 
 **Transaction Lifecycle**:
+
 1. User signs transaction with private key
 2. Broadcasts to network (RPC node or wallet)
 3. Transaction enters mempool
@@ -197,9 +202,11 @@ Example: 21,000 gas × 50 gwei = 0.00105 ETH
 ## 🛠️ Hands-On Projects
 
 ### Project 1: Blockchain from Scratch (Python)
+
 **Time**: 6-8 hours
 
 Build a simple blockchain to understand core concepts:
+
 ```python
 # Features to implement:
 - Block class with hash, previous_hash, data
@@ -216,9 +223,11 @@ Build a simple blockchain to understand core concepts:
 ---
 
 ### Project 2: Run an Ethereum Node
+
 **Time**: 4-6 hours
 
 Set up your own Ethereum node:
+
 ```bash
 # Install Geth (Go Ethereum)
 # Sync Sepolia testnet (faster than mainnet)
@@ -234,9 +243,11 @@ Set up your own Ethereum node:
 ---
 
 ### Project 3: Bitcoin Transaction Explorer
+
 **Time**: 3-4 hours
 
 Build a simple tool to decode Bitcoin transactions:
+
 - Fetch raw transaction from blockchain
 - Parse inputs and outputs
 - Calculate fees
@@ -250,9 +261,11 @@ Build a simple tool to decode Bitcoin transactions:
 ---
 
 ### Project 4: Ethereum Transaction Analyzer
+
 **Time**: 4-5 hours
 
 Analyze Ethereum transactions using Etherscan API:
+
 - Fetch transactions for an address
 - Calculate total gas spent
 - Identify contract interactions
@@ -268,6 +281,7 @@ Analyze Ethereum transactions using Etherscan API:
 ## 📖 Study Guide
 
 ### Week 1: Cryptography & Hashing
+
 **Day 1-2**: Hash functions
 - Read about SHA-256, properties of hash functions
 - Try hashing data online (sha256.com)
@@ -290,6 +304,7 @@ Analyze Ethereum transactions using Etherscan API:
 ---
 
 ### Week 2: Blockchain Architecture
+
 **Day 1-2**: Blocks and chains
 - Block structure
 - How blocks link together
@@ -308,6 +323,7 @@ Analyze Ethereum transactions using Etherscan API:
 ---
 
 ### Week 3: Consensus Mechanisms
+
 **Day 1-2**: Proof of Work
 - How Bitcoin mining works
 - Difficulty adjustment
@@ -326,6 +342,7 @@ Analyze Ethereum transactions using Etherscan API:
 ---
 
 ### Week 4: Deep Dives
+
 **Day 1-2**: Bitcoin internals
 - UTXO model deep dive
 - Script language
@@ -343,24 +360,28 @@ Analyze Ethereum transactions using Etherscan API:
 After each section, test yourself:
 
 ### Cryptography Quiz
+
 - [ ] Can you explain what a hash function does?
 - [ ] How does ECDSA work for signatures?
 - [ ] What is a Merkle tree and why is it useful?
 - [ ] How are Ethereum addresses generated?
 
 ### Consensus Quiz
+
 - [ ] What problem does consensus solve?
 - [ ] How does Bitcoin's PoW work?
 - [ ] What are the advantages of PoS over PoW?
 - [ ] What is a 51% attack?
 
 ### Architecture Quiz
+
 - [ ] What's in a block header?
 - [ ] UTXO vs Account model differences?
 - [ ] What is the mempool?
 - [ ] How do blocks propagate?
 
 ### Ethereum Quiz
+
 - [ ] What is gas and why does it exist?
 - [ ] Difference between EOA and Contract Account?
 - [ ] How does the EVM execute code?
@@ -373,38 +394,50 @@ After each section, test yourself:
 ## 📚 Recommended Resources
 
 ### Books
+
 1. **"Mastering Bitcoin"** by Andreas Antonopoulos
+
    - Deep technical dive into Bitcoin
    - Free online: github.com/bitcoinbook/bitcoinbook
 
 2. **"Mastering Ethereum"** by Andreas Antonopoulos & Gavin Wood
+
    - Comprehensive Ethereum guide
    - Free online: github.com/ethereumbook/ethereumbook
 
 3. **"The Bitcoin Standard"** by Saifedean Ammous
+
    - Economic perspective
    - Why Bitcoin matters
 
 ### Online Courses
+
 1. **Coursera: Bitcoin and Cryptocurrency Technologies (Princeton)**
+
    - Excellent fundamentals
    - Free to audit
 
 2. **Ethereum.org Documentation**
+
    - Official and comprehensive
    - ethereum.org/learn
 
 ### YouTube Channels
+
 1. **3Blue1Brown** - "But how does bitcoin actually work?"
+
    - Best visual explanation
 
 2. **Finematics** - DeFi and protocol explanations
+
    - Clear animations
 
 3. **Whiteboard Crypto** - Beginner-friendly
+
    - Great for visual learners
 
 ### Practice
+
 1. **Etherscan.io** - Explore mainnet transactions
 2. **Blockchain.com** - Bitcoin explorer
 3. **Ethereum.org/studio** - Try Solidity in browser
@@ -416,16 +449,19 @@ After each section, test yourself:
 Once you've completed this module:
 
 1. **Test Your Knowledge**:
+
    - Take the quizzes in each subfolder
    - Explain concepts to someone else
    - Write a blog post about what you learned
 
 2. **Move to Smart Contracts**:
+
    - You're now ready for `02-smart-contracts/`
    - Start with Solidity basics
    - Build your first contract
 
 3. **Stay Engaged**:
+
    - Follow @VitalikButerin, @ethereumJoseph on Twitter
    - Join r/ethereum and r/ethdev on Reddit
    - Attend local blockchain meetups
@@ -435,6 +471,7 @@ Once you've completed this module:
 ## ⚡ Quick Reference
 
 ### Common Terms
+
 - **Block Height**: Number of blocks since genesis
 - **Nonce**: Number used once (in PoW and transactions)
 - **Wei**: Smallest unit of Ether (1 ETH = 10^18 wei)
@@ -443,6 +480,7 @@ Once you've completed this module:
 - **Fork**: Divergence in blockchain (intentional or accidental)
 
 ### Ethereum Units
+
 ```
 1 Wei = 1 wei
 1 Gwei = 1,000,000,000 wei (10^9)
@@ -450,6 +488,7 @@ Once you've completed this module:
 ```
 
 ### Gas Benchmarks (Approximate)
+
 ```
 Simple ETH transfer: 21,000 gas
 ERC20 transfer: 65,000 gas
@@ -459,6 +498,7 @@ Complex DeFi: 200,000-500,000+ gas
 ```
 
 ### RPC Methods to Know
+
 ```javascript
 eth_blockNumber()           // Get latest block
 eth_getBalance(address)     // Get ETH balance

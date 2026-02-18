@@ -81,6 +81,7 @@
 ## Audit Checklist
 
 ### Access Control
+
 ```solidity
 // ✓ Check all external/public functions
 // ✓ Verify modifier usage
@@ -100,6 +101,7 @@ function withdraw(uint256 amount) external onlyOwner {
 ```
 
 ### Reentrancy
+
 ```solidity
 // ✓ Check all external calls
 // ✓ Verify CEI pattern
@@ -123,6 +125,7 @@ function withdraw() external {
 ```
 
 ### Math & Precision
+
 ```solidity
 // ✓ Check division before multiplication
 // ✓ Verify decimal handling
@@ -137,6 +140,7 @@ uint256 share = (amount * totalShares) / totalSupply;
 ```
 
 ### Oracle Usage
+
 ```solidity
 // ✓ Check for stale prices
 // ✓ Verify price bounds
@@ -245,6 +249,7 @@ An attacker can drain all funds from the vault.
 
 ### Proof of Concept
 ```solidity
+
 contract Attack {
     Vault vault;
     
@@ -259,18 +264,21 @@ contract Attack {
         }
     }
 }
+
 ```
 
 ### Recommendation
 Use the CEI pattern or add a reentrancy guard:
 
 ```solidity
+
 function withdraw() external nonReentrant {
     uint256 amount = balances[msg.sender];
     balances[msg.sender] = 0;
     (bool success,) = msg.sender.call{value: amount}("");
     require(success);
 }
+
 ```
 ```
 

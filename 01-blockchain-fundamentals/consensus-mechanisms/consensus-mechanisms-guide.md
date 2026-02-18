@@ -1,6 +1,7 @@
 # Consensus Mechanisms: Complete Guide
 
 ## Table of Contents
+
 1. [Introduction to Consensus](#introduction)
 2. [Proof of Work (PoW)](#pow)
 3. [Proof of Stake (PoS)](#pos)
@@ -46,6 +47,7 @@
 - **Liveness**: Something good eventually happens (transactions confirmed)
 
 **CAP Theorem:**
+
 ```
 Consistency  ←→  Availability  ←→  Partition Tolerance
     ↑                ↑                    ↑
@@ -1311,6 +1313,7 @@ const dposBlockchain = new Blockchain(new DelegatedProofOfStake(21));
 ## Conclusion
 
 Consensus mechanisms enable trustless coordination:
+
 - **PoW**: Secure but energy-intensive (Bitcoin)
 - **PoS**: Energy-efficient with economic security (Ethereum 2.0)
 - **DPoS**: High throughput with elected validators (EOS)

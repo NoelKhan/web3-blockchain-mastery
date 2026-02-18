@@ -1,6 +1,7 @@
 # Solidity Basics: Complete Development Guide
 
 ## Table of Contents
+
 1. [Introduction to Solidity](#introduction)
 2. [Solidity Structure & Syntax](#structure)
 3. [Data Types](#data-types)

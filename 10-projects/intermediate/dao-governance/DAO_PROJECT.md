@@ -792,6 +792,7 @@ Users can exit with proportional treasury share if they disagree.
 ## 📊 Real-World DAO Examples
 
 ### 1. MakerDAO
+
 - **Market cap**: $5 billion
 - **Treasury**: $8 billion
 - **Governs**: DAI stablecoin, interest rates, collateral types
@@ -800,6 +801,7 @@ Users can exit with proportional treasury share if they disagree.
 ---
 
 ### 2. Uniswap DAO
+
 - **Market cap**: $4 billion
 - **Treasury**: $3 billion (UNI tokens + fees)
 - **Governs**: Protocol fees, grants, partnerships
@@ -808,6 +810,7 @@ Users can exit with proportional treasury share if they disagree.
 ---
 
 ### 3. Compound DAO
+
 - **Market cap**: $500 million
 - **Treasury**: $400 million
 - **Governs**: Interest rates, collateral factors, oracle updates
@@ -816,6 +819,7 @@ Users can exit with proportional treasury share if they disagree.
 ---
 
 ### 4. Nouns DAO
+
 - **Treasury**: $70 million
 - **Unique mechanism**: 1 NFT auctioned daily = 1 vote
 - **Funds**: Art, public goods, memes

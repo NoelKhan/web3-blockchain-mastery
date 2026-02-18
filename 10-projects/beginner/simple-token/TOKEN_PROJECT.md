@@ -13,6 +13,7 @@ In this project, you'll build a professional ERC20 token with minting, burning, 
 ## 🎯 Project Overview
 
 We'll build **MyToken (MTK)** with these features:
+
 - ✅ ERC20 standard compliance
 - ✅ Minting (owner only)
 - ✅ Burning (anyone can burn their tokens)
@@ -334,6 +335,7 @@ describe("MyToken", function () {
 ```
 
 **Run tests**:
+
 ```bash
 npx hardhat test
 ```
@@ -353,6 +355,7 @@ You should see all tests pass! ✅
 ### Step 2: Configure Deployment
 
 Create `.env` file:
+
 ```
 SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/YOUR_ALCHEMY_KEY
 PRIVATE_KEY=your_metamask_private_key_here
@@ -360,6 +363,7 @@ ETHERSCAN_API_KEY=your_etherscan_api_key
 ```
 
 Update `hardhat.config.js`:
+
 ```javascript
 require("@nomicfoundation/hardhat-toolbox");
 require("dotenv").config();
@@ -381,6 +385,7 @@ module.exports = {
 ### Step 3: Create Deployment Script
 
 Create `scripts/deploy.js`:
+
 ```javascript
 async function main() {
   const [deployer] = await ethers.getSigners();
@@ -423,6 +428,7 @@ npx hardhat run scripts/deploy.js --network sepolia
 ```
 
 **Output**:
+
 ```
 Deploying MyToken with account: 0x1234...
 MyToken deployed to: 0xABCD...
@@ -695,6 +701,7 @@ Create `frontend/index.html`:
 ```
 
 **To use**:
+
 1. Replace `CONTRACT_ADDRESS` with your deployed address
 2. Open `index.html` in browser
 3. Connect MetaMask

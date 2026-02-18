@@ -1,6 +1,7 @@
 # Solidity Advanced: Design Patterns & Optimization
 
 ## Table of Contents
+
 1. [Design Patterns](#design-patterns)
 2. [Gas Optimization Techniques](#gas-optimization)
 3. [Proxy Patterns](#proxy-patterns)

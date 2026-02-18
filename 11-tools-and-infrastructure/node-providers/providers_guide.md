@@ -5,6 +5,7 @@
 ## Why Use Node Providers?
 
 Running your own node requires:
+
 - Powerful hardware (1TB+ SSD, 16GB+ RAM)
 - Continuous uptime
 - Sync time (days to weeks)

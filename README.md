@@ -115,6 +115,7 @@ open 01-blockchain-fundamentals/cryptography/cryptography_guide.md
 ## 📚 Learning Paths
 
 ### 🎯 Path 1: Smart Contract Developer (3-4 months)
+
 1. **Week 1-2:** Blockchain fundamentals & cryptography
 2. **Week 3-6:** Solidity basics to advanced
 3. **Week 7-8:** Hardhat/Foundry tooling
@@ -122,6 +123,7 @@ open 01-blockchain-fundamentals/cryptography/cryptography_guide.md
 5. **Week 11-12:** Build projects + portfolio
 
 ### 🚀 Path 2: Full-Stack Web3 Developer (4-6 months)
+
 1. **Month 1:** Blockchain + Solidity fundamentals
 2. **Month 2:** Advanced contracts + tooling
 3. **Month 3:** Web3 frontend (ethers.js, wagmi)
@@ -129,6 +131,7 @@ open 01-blockchain-fundamentals/cryptography/cryptography_guide.md
 5. **Month 5-6:** Advanced projects + security
 
 ### 🔒 Path 3: Security Researcher/Auditor (6-9 months)
+
 1. **Month 1-2:** Deep blockchain & EVM understanding
 2. **Month 3-4:** Advanced Solidity + assembly
 3. **Month 5-6:** Vulnerability patterns & exploitation

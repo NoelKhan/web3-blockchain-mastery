@@ -5,6 +5,7 @@
 ## What is a DAO?
 
 Decentralized Autonomous Organization:
+
 - On-chain voting
 - Treasury management
 - No central authority

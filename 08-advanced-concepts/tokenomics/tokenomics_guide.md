@@ -5,6 +5,7 @@
 ## What is Tokenomics?
 
 The economic model that governs a token's:
+
 - Supply & distribution
 - Utility & demand drivers
 - Incentive mechanisms

@@ -5,6 +5,7 @@
 ## Overview
 
 Build a production-ready DeFi aggregator that:
+
 - Aggregates swaps across multiple DEXs
 - Integrates yield farming opportunities
 - Provides portfolio tracking
@@ -513,34 +514,40 @@ frontend/
 ## Development Phases
 
 ### Phase 1: Core Contracts (Week 1-2)
+
 - [ ] Protocol token with governance
 - [ ] Swap aggregator router
 - [ ] Basic yield aggregator
 - [ ] Unit tests (100% coverage)
 
 ### Phase 2: Infrastructure (Week 3)
+
 - [ ] Subgraph deployment
 - [ ] Chainlink price feed integration
 - [ ] Backend API for route optimization
 
 ### Phase 3: Frontend (Week 4-5)
+
 - [ ] Next.js setup with wagmi
 - [ ] Swap interface
 - [ ] Yield dashboard
 - [ ] Portfolio tracking
 
 ### Phase 4: Governance (Week 6)
+
 - [ ] Governor contract
 - [ ] Timelock
 - [ ] Governance UI
 - [ ] Proposal templates
 
 ### Phase 5: Cross-Chain (Week 7-8)
+
 - [ ] CCIP bridge integration
 - [ ] Multi-chain deployment
 - [ ] Cross-chain yield
 
 ### Phase 6: Audit & Launch (Week 9-10)
+
 - [ ] Internal audit
 - [ ] Bug bounty program
 - [ ] Testnet deployment

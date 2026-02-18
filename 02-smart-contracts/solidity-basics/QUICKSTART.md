@@ -390,6 +390,7 @@ describe("SimpleToken", function () {
 ```
 
 **Run tests**:
+
 ```bash
 npx hardhat test
 ```
@@ -423,6 +424,7 @@ main()
 ```
 
 **Deploy**:
+
 ```bash
 npx hardhat run scripts/deploy.js --network sepolia
 ```
@@ -507,6 +509,7 @@ contract ReentrancyGuard {
 ## 💡 Best Practices
 
 ### Security
+
 1. **Use latest Solidity version** (0.8.x has overflow protection)
 2. **Check all external calls** - assume they can fail or be malicious
 3. **Use OpenZeppelin** - battle-tested contract libraries
@@ -514,6 +517,7 @@ contract ReentrancyGuard {
 5. **Get audits** - for anything handling real value
 
 ### Gas Optimization
+
 1. **Use uint256** - cheaper than smaller uints in most cases
 2. **Pack variables** - group variables to fit in 32-byte slots
 3. **Use events** - much cheaper than storage
@@ -521,6 +525,7 @@ contract ReentrancyGuard {
 5. **Use external** - cheaper than public for external-only functions
 
 ### Code Quality
+
 1. **Follow naming conventions** - _privateVar, PUBLIC_CONSTANT
 2. **Comment complex logic** - NatSpec format
 3. **Keep functions small** - easier to test and audit
@@ -532,21 +537,27 @@ contract ReentrancyGuard {
 ## 🎯 Practice Exercises
 
 ### Exercise 1: Counter (30 min)
+
 Build a counter contract with:
+
 - `increment()` - increases counter
 - `decrement()` - decreases counter  
 - `reset()` - resets to zero (only owner)
 - Events for each action
 
 ### Exercise 2: Simple Voting (1 hour)
+
 Build a voting contract:
+
 - Add candidates
 - Vote for candidates (once per address)
 - Get winner
 - Only owner can add candidates
 
 ### Exercise 3: Todo List (1.5 hours)
+
 Build a todo list contract:
+
 - Create todo (text, completed bool)
 - Mark as completed
 - Delete todo
@@ -559,15 +570,18 @@ Build a todo list contract:
 You now know Solidity basics! Move on to:
 
 1. **OpenZeppelin Contracts**:
+
    - Study their implementations (ERC20, ERC721, Ownable, etc.)
    - Use as building blocks
 
 2. **Advanced Solidity**:
+
    - Inheritance and interfaces
    - Libraries and assembly
    - Proxy patterns for upgrades
 
 3. **DeFi Protocols**:
+
    - Study Uniswap V2 code
    - Understand liquidity pools
    - Build your own DEX

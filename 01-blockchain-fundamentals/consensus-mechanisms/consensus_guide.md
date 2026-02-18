@@ -5,6 +5,7 @@
 ## Why Consensus?
 
 Without a central authority, distributed nodes need a way to agree on:
+
 - Which transactions are valid
 - The order of transactions
 - The current state
@@ -175,19 +176,23 @@ Cons: Hardware requirements
 ## Attack Vectors
 
 ### 51% Attack
+
 - Control majority of hashpower (PoW) or stake (PoS)
 - Can double-spend, censor transactions
 - Very expensive on large networks
 
 ### Long-Range Attack (PoS)
+
 - Attacker creates alternative history from genesis
 - Mitigated by checkpoints, weak subjectivity
 
 ### Nothing-at-Stake (PoS)
+
 - Validators vote on multiple forks (free)
 - Mitigated by slashing conditions
 
 ### Selfish Mining (PoW)
+
 - Withhold blocks to gain advantage
 - Partially mitigated by protocol rules
 
