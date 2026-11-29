@@ -75,13 +75,13 @@ A **cryptographic hash function** takes input of any size and produces a fixed-s
 
 ### Common Hash Functions in Blockchain
 
-| Algorithm | Output Size | Used In |
-|-----------|-------------|---------|
-| **SHA-256** | 256 bits | Bitcoin, most blockchains |
-| **Keccak-256** | 256 bits | Ethereum (slightly different from SHA-3) |
-| **RIPEMD-160** | 160 bits | Bitcoin addresses |
-| **Blake2b** | Variable | Zcash, Polkadot |
-| **Poseidon** | Variable | ZK circuits (SNARK-friendly) |
+| Algorithm      | Output Size | Used In                                  |
+| -------------- | ----------- | ---------------------------------------- |
+| **SHA-256**    | 256 bits    | Bitcoin, most blockchains                |
+| **Keccak-256** | 256 bits    | Ethereum (slightly different from SHA-3) |
+| **RIPEMD-160** | 160 bits    | Bitcoin addresses                        |
+| **Blake2b**    | Variable    | Zcash, Polkadot                          |
+| **Poseidon**   | Variable    | ZK circuits (SNARK-friendly)             |
 
 ### Code Example: Hashing in JavaScript
 
@@ -89,17 +89,17 @@ A **cryptographic hash function** takes input of any size and produces a fixed-s
 const { ethers } = require('ethers');
 
 // Keccak-256 (Ethereum's hash function)
-const message = "Hello Blockchain";
+const message = 'Hello Blockchain';
 const hash = ethers.keccak256(ethers.toUtf8Bytes(message));
-console.log("Keccak256:", hash);
+console.log('Keccak256:', hash);
 // 0x3ea2f1d0abf3fc66cf29eebb70cbd4e7fe762ef8a09bcc06c8edf641230afec0
 
 // Solidity packed encoding + hash (used for signatures)
 const packedHash = ethers.solidityPackedKeccak256(
-  ["address", "uint256"],
-  ["0x1234567890123456789012345678901234567890", 100]
+  ['address', 'uint256'],
+  ['0x1234567890123456789012345678901234567890', 100]
 );
-console.log("Packed hash:", packedHash);
+console.log('Packed hash:', packedHash);
 ```
 
 ### Code Example: Hashing in Solidity
@@ -113,24 +113,24 @@ contract HashingExample {
     function hashKeccak(string memory input) public pure returns (bytes32) {
         return keccak256(abi.encodePacked(input));
     }
-    
+
     // SHA256 - Bitcoin compatible
     function hashSHA256(string memory input) public pure returns (bytes32) {
         return sha256(abi.encodePacked(input));
     }
-    
+
     // RIPEMD160 - Bitcoin addresses
     function hashRIPEMD(string memory input) public pure returns (bytes20) {
         return ripemd160(abi.encodePacked(input));
     }
-    
+
     // Commit-reveal pattern using hashing
     mapping(address => bytes32) public commitments;
-    
+
     function commit(bytes32 hashedValue) external {
         commitments[msg.sender] = hashedValue;
     }
-    
+
     function reveal(string memory secret, uint256 value) external view returns (bool) {
         bytes32 commitment = keccak256(abi.encodePacked(secret, value));
         return commitments[msg.sender] == commitment;
@@ -225,24 +225,25 @@ const { ethers } = require('ethers');
 // Generate random wallet
 const wallet = ethers.Wallet.createRandom();
 
-console.log("Private Key:", wallet.privateKey);
+console.log('Private Key:', wallet.privateKey);
 // 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
 
-console.log("Public Key:", wallet.publicKey);
+console.log('Public Key:', wallet.publicKey);
 // 0x04a5b9c...
 
-console.log("Address:", wallet.address);
+console.log('Address:', wallet.address);
 // 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
 
 // Manual derivation
-const privateKey = "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80";
+// Hardhat's published test key (account #0): public, so never send real funds to it.
+const privateKey = '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80';
 const signingKey = new ethers.SigningKey(privateKey);
 const publicKey = signingKey.publicKey;
 
 // Address = last 20 bytes of keccak256(publicKey without 0x04 prefix)
-const pubKeyWithoutPrefix = "0x" + publicKey.slice(4); // Remove 0x04
+const pubKeyWithoutPrefix = '0x' + publicKey.slice(4); // Remove 0x04
 const addressFromPubKey = ethers.keccak256(pubKeyWithoutPrefix).slice(-40);
-console.log("Derived Address:", "0x" + addressFromPubKey);
+console.log('Derived Address:', '0x' + addressFromPubKey);
 ```
 
 ---
@@ -293,46 +294,44 @@ console.log("Derived Address:", "0x" + addressFromPubKey);
 const { ethers } = require('ethers');
 
 async function signatureExample() {
-    // Create wallet
-    const wallet = new ethers.Wallet(
-        "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
-    );
-    
-    // Message to sign
-    const message = "I authorize this transaction";
-    
-    // Sign message (EIP-191 personal_sign)
-    const signature = await wallet.signMessage(message);
-    console.log("Signature:", signature);
-    // 0x... (65 bytes: r[32] + s[32] + v[1])
-    
-    // Recover signer address
-    const recoveredAddress = ethers.verifyMessage(message, signature);
-    console.log("Recovered:", recoveredAddress);
-    console.log("Match:", recoveredAddress === wallet.address);
-    
-    // Sign typed data (EIP-712) - more secure
-    const domain = {
-        name: "MyDApp",
-        version: "1",
-        chainId: 1,
-        verifyingContract: "0x1234567890123456789012345678901234567890"
-    };
-    
-    const types = {
-        Transfer: [
-            { name: "to", type: "address" },
-            { name: "amount", type: "uint256" }
-        ]
-    };
-    
-    const value = {
-        to: "0xabcdefabcdefabcdefabcdefabcdefabcdefabcd",
-        amount: ethers.parseEther("1.0")
-    };
-    
-    const typedSignature = await wallet.signTypedData(domain, types, value);
-    console.log("EIP-712 Signature:", typedSignature);
+  // Create wallet
+  const wallet = new ethers.Wallet('0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80');
+
+  // Message to sign
+  const message = 'I authorize this transaction';
+
+  // Sign message (EIP-191 personal_sign)
+  const signature = await wallet.signMessage(message);
+  console.log('Signature:', signature);
+  // 0x... (65 bytes: r[32] + s[32] + v[1])
+
+  // Recover signer address
+  const recoveredAddress = ethers.verifyMessage(message, signature);
+  console.log('Recovered:', recoveredAddress);
+  console.log('Match:', recoveredAddress === wallet.address);
+
+  // Sign typed data (EIP-712) - more secure
+  const domain = {
+    name: 'MyDApp',
+    version: '1',
+    chainId: 1,
+    verifyingContract: '0x1234567890123456789012345678901234567890',
+  };
+
+  const types = {
+    Transfer: [
+      { name: 'to', type: 'address' },
+      { name: 'amount', type: 'uint256' },
+    ],
+  };
+
+  const value = {
+    to: '0xabcdefabcdefabcdefabcdefabcdefabcdefabcd',
+    amount: ethers.parseEther('1.0'),
+  };
+
+  const typedSignature = await wallet.signTypedData(domain, types, value);
+  console.log('EIP-712 Signature:', typedSignature);
 }
 ```
 
@@ -348,7 +347,7 @@ import "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol";
 contract SignatureVerifier {
     using ECDSA for bytes32;
     using MessageHashUtils for bytes32;
-    
+
     // Verify personal_sign signature
     function verifySignature(
         address signer,
@@ -357,20 +356,20 @@ contract SignatureVerifier {
     ) public pure returns (bool) {
         // Hash the message
         bytes32 messageHash = keccak256(abi.encodePacked(message));
-        
+
         // Add Ethereum signed message prefix
         bytes32 ethSignedHash = messageHash.toEthSignedMessageHash();
-        
+
         // Recover signer
         address recovered = ethSignedHash.recover(signature);
-        
+
         return recovered == signer;
     }
-    
+
     // Verify EIP-712 typed data signature
-    bytes32 public constant TRANSFER_TYPEHASH = 
+    bytes32 public constant TRANSFER_TYPEHASH =
         keccak256("Transfer(address to,uint256 amount)");
-    
+
     function verifyTransfer(
         address signer,
         address to,
@@ -382,13 +381,13 @@ contract SignatureVerifier {
             to,
             amount
         ));
-        
+
         bytes32 digest = _hashTypedDataV4(structHash);
         address recovered = digest.recover(signature);
-        
+
         return recovered == signer;
     }
-    
+
     // Domain separator for EIP-712
     function _hashTypedDataV4(bytes32 structHash) internal view returns (bytes32) {
         bytes32 domainSeparator = keccak256(abi.encode(
@@ -398,7 +397,7 @@ contract SignatureVerifier {
             block.chainid,
             address(this)
         ));
-        
+
         return keccak256(abi.encodePacked("\x19\x01", domainSeparator, structHash));
     }
 }
@@ -495,30 +494,30 @@ import "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol";
 contract MerkleAirdrop {
     bytes32 public immutable merkleRoot;
     mapping(address => bool) public hasClaimed;
-    
+
     constructor(bytes32 _merkleRoot) {
         merkleRoot = _merkleRoot;
     }
-    
+
     function claim(
         uint256 amount,
         bytes32[] calldata merkleProof
     ) external {
         require(!hasClaimed[msg.sender], "Already claimed");
-        
+
         // Create leaf from address and amount
         bytes32 leaf = keccak256(
             bytes.concat(keccak256(abi.encode(msg.sender, amount)))
         );
-        
+
         // Verify proof
         require(
             MerkleProof.verify(merkleProof, merkleRoot, leaf),
             "Invalid proof"
         );
-        
+
         hasClaimed[msg.sender] = true;
-        
+
         // Transfer tokens...
     }
 }
@@ -531,38 +530,32 @@ const { ethers } = require('ethers');
 
 // Airdrop data
 const airdropList = [
-    { address: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266", amount: "1000" },
-    { address: "0x70997970C51812dc3A010C7d01b50e0d17dc79C8", amount: "2000" },
-    { address: "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC", amount: "500" },
-    // ... more addresses
+  { address: '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266', amount: '1000' },
+  { address: '0x70997970C51812dc3A010C7d01b50e0d17dc79C8', amount: '2000' },
+  { address: '0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC', amount: '500' },
+  // ... more addresses
 ];
 
 // Create leaves
-const leaves = airdropList.map(item => {
-    return ethers.solidityPackedKeccak256(
-        ["bytes32"],
-        [ethers.solidityPackedKeccak256(
-            ["address", "uint256"],
-            [item.address, item.amount]
-        )]
-    );
+const leaves = airdropList.map((item) => {
+  return ethers.solidityPackedKeccak256(
+    ['bytes32'],
+    [ethers.solidityPackedKeccak256(['address', 'uint256'], [item.address, item.amount])]
+  );
 });
 
 // Build tree
 const tree = new MerkleTree(leaves, ethers.keccak256, { sortPairs: true });
 const root = tree.getHexRoot();
-console.log("Merkle Root:", root);
+console.log('Merkle Root:', root);
 
 // Generate proof for specific address
 const leaf = ethers.solidityPackedKeccak256(
-    ["bytes32"],
-    [ethers.solidityPackedKeccak256(
-        ["address", "uint256"],
-        ["0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266", "1000"]
-    )]
+  ['bytes32'],
+  [ethers.solidityPackedKeccak256(['address', 'uint256'], ['0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266', '1000'])]
 );
 const proof = tree.getHexProof(leaf);
-console.log("Proof:", proof);
+console.log('Proof:', proof);
 ```
 
 ---
@@ -577,31 +570,32 @@ console.log("Proof:", proof);
 // (Birthday attack - much easier than full collision)
 
 function findPartialCollision() {
-    const seen = new Map();
-    let attempts = 0;
-    
-    while (true) {
-        const input = Math.random().toString();
-        const hash = ethers.keccak256(ethers.toUtf8Bytes(input));
-        const prefix = hash.slice(0, 10); // First 4 bytes
-        
-        if (seen.has(prefix)) {
-            console.log(`Collision found after ${attempts} attempts!`);
-            console.log(`Input 1: ${seen.get(prefix)}`);
-            console.log(`Input 2: ${input}`);
-            console.log(`Prefix: ${prefix}`);
-            return;
-        }
-        
-        seen.set(prefix, input);
-        attempts++;
+  const seen = new Map();
+  let attempts = 0;
+
+  while (true) {
+    const input = Math.random().toString();
+    const hash = ethers.keccak256(ethers.toUtf8Bytes(input));
+    const prefix = hash.slice(0, 10); // First 4 bytes
+
+    if (seen.has(prefix)) {
+      console.log(`Collision found after ${attempts} attempts!`);
+      console.log(`Input 1: ${seen.get(prefix)}`);
+      console.log(`Input 2: ${input}`);
+      console.log(`Prefix: ${prefix}`);
+      return;
     }
+
+    seen.set(prefix, input);
+    attempts++;
+  }
 }
 ```
 
 ### Exercise 2: Implement Simple Signature Verification
 
 Create a contract that:
+
 1. Stores a message
 2. Allows owner to authorize addresses via signature
 3. Authorized addresses can call a protected function
@@ -609,6 +603,7 @@ Create a contract that:
 ### Exercise 3: Build a Merkle Whitelist
 
 Create a system that:
+
 1. Generates Merkle tree from whitelist
 2. Contract verifies membership
 3. Each address can only claim once
