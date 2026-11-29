@@ -73,29 +73,19 @@ Providers are read-only connections to the blockchain.
 import { ethers } from 'ethers';
 
 // 1. JSON-RPC Provider (most common)
-const provider = new ethers.JsonRpcProvider(
-  'https://eth-mainnet.g.alchemy.com/v2/YOUR_KEY'
-);
+const provider = new ethers.JsonRpcProvider('https://eth-mainnet.g.alchemy.com/v2/YOUR_KEY');
 
 // 2. Browser Provider (MetaMask, etc.)
 const browserProvider = new ethers.BrowserProvider(window.ethereum);
 
 // 3. Infura Provider
-const infuraProvider = new ethers.InfuraProvider(
-  'mainnet',
-  'YOUR_PROJECT_ID'
-);
+const infuraProvider = new ethers.InfuraProvider('mainnet', 'YOUR_PROJECT_ID');
 
 // 4. Alchemy Provider
-const alchemyProvider = new ethers.AlchemyProvider(
-  'mainnet',
-  'YOUR_API_KEY'
-);
+const alchemyProvider = new ethers.AlchemyProvider('mainnet', 'YOUR_API_KEY');
 
 // 5. WebSocket Provider (for subscriptions)
-const wsProvider = new ethers.WebSocketProvider(
-  'wss://eth-mainnet.g.alchemy.com/v2/YOUR_KEY'
-);
+const wsProvider = new ethers.WebSocketProvider('wss://eth-mainnet.g.alchemy.com/v2/YOUR_KEY');
 ```
 
 ### Provider Methods
@@ -175,10 +165,7 @@ console.log('Private Key:', randomWallet.privateKey);
 const wallet = new ethers.Wallet('0xprivatekey...', provider);
 
 // 3. From mnemonic
-const mnemonicWallet = ethers.Wallet.fromPhrase(
-  'word1 word2 word3 ... word12',
-  provider
-);
+const mnemonicWallet = ethers.Wallet.fromPhrase('word1 word2 word3 ... word12', provider);
 
 // 4. Connect wallet to provider
 const connectedWallet = randomWallet.connect(provider);
@@ -338,14 +325,10 @@ const approveTx = await writableContract.approve(
 await approveTx.wait();
 
 // With custom gas
-const txWithGas = await writableContract.transfer(
-  '0xrecipient...',
-  amount,
-  {
-    gasLimit: 100000n,
-    maxFeePerGas: ethers.parseUnits('50', 'gwei'),
-  }
-);
+const txWithGas = await writableContract.transfer('0xrecipient...', amount, {
+  gasLimit: 100000n,
+  maxFeePerGas: ethers.parseUnits('50', 'gwei'),
+});
 ```
 
 ### Listening to Events
@@ -395,27 +378,27 @@ contract.removeAllListeners();
 import { ethers } from 'ethers';
 
 // ETH formatting
-const wei = ethers.parseEther('1.5');        // "1.5" → 1500000000000000000n
-const eth = ethers.formatEther(wei);          // wei → "1.5"
+const wei = ethers.parseEther('1.5'); // "1.5" → 1500000000000000000n
+const eth = ethers.formatEther(wei); // wei → "1.5"
 
 // Custom units
 const gwei = ethers.parseUnits('50', 'gwei'); // "50" → 50000000000n
 const gweiString = ethers.formatUnits(gwei, 'gwei'); // → "50.0"
 
 // Token amounts (USDC has 6 decimals)
-const usdc = ethers.parseUnits('100', 6);     // 100000000n
+const usdc = ethers.parseUnits('100', 6); // 100000000n
 const usdcString = ethers.formatUnits(usdc, 6); // "100.0"
 
 // Generic parsing
-ethers.parseUnits('1.5', 18);  // 1500000000000000000n
-ethers.parseUnits('100', 6);   // 100000000n
+ethers.parseUnits('1.5', 18); // 1500000000000000000n
+ethers.parseUnits('100', 6); // 100000000n
 ```
 
 ### Address Utilities
 
 ```typescript
 // Validate address
-ethers.isAddress('0x1234...');  // true/false
+ethers.isAddress('0x1234...'); // true/false
 
 // Checksum address
 const checksummed = ethers.getAddress('0xabcd...');
@@ -435,10 +418,7 @@ const hash = ethers.keccak256(ethers.toUtf8Bytes('Hello'));
 const hashHex = ethers.keccak256('0x1234');
 
 // Solidity keccak256(abi.encodePacked(...))
-const packed = ethers.solidityPackedKeccak256(
-  ['address', 'uint256'],
-  ['0xaddress...', 123]
-);
+const packed = ethers.solidityPackedKeccak256(['address', 'uint256'], ['0xaddress...', 123]);
 
 // ABI encoding
 const encoded = ethers.AbiCoder.defaultAbiCoder().encode(
@@ -447,10 +427,7 @@ const encoded = ethers.AbiCoder.defaultAbiCoder().encode(
 );
 
 // ABI decoding
-const decoded = ethers.AbiCoder.defaultAbiCoder().decode(
-  ['address', 'uint256', 'string'],
-  encoded
-);
+const decoded = ethers.AbiCoder.defaultAbiCoder().decode(['address', 'uint256', 'string'], encoded);
 
 // Function selector
 const selector = ethers.id('transfer(address,uint256)').slice(0, 10);
@@ -486,13 +463,9 @@ const ERC20_ABI = [
   'event Transfer(address indexed from, address indexed to, uint256 value)',
 ];
 
-async function getTokenInfo(
-  provider: ethers.Provider,
-  tokenAddress: string,
-  holderAddress: string
-) {
+async function getTokenInfo(provider: ethers.Provider, tokenAddress: string, holderAddress: string) {
   const contract = new ethers.Contract(tokenAddress, ERC20_ABI, provider);
-  
+
   const [name, symbol, decimals, totalSupply, balance] = await Promise.all([
     contract.name(),
     contract.symbol(),
@@ -500,7 +473,7 @@ async function getTokenInfo(
     contract.totalSupply(),
     contract.balanceOf(holderAddress),
   ]);
-  
+
   return {
     name,
     symbol,
@@ -510,20 +483,16 @@ async function getTokenInfo(
   };
 }
 
-async function monitorTransfers(
-  provider: ethers.Provider,
-  tokenAddress: string,
-  address: string
-) {
+async function monitorTransfers(provider: ethers.Provider, tokenAddress: string, address: string) {
   const contract = new ethers.Contract(tokenAddress, ERC20_ABI, provider);
-  
+
   // Incoming transfers
   const inFilter = contract.filters.Transfer(null, address);
   contract.on(inFilter, (from, to, value, event) => {
     console.log(`📥 Received from ${from}`);
     console.log(`   Amount: ${ethers.formatUnits(value, 6)}`);
   });
-  
+
   // Outgoing transfers
   const outFilter = contract.filters.Transfer(address, null);
   contract.on(outFilter, (from, to, value, event) => {
@@ -553,7 +522,7 @@ monitorTransfers(provider, USDC, MY_ADDRESS);
 try {
   const tx = await contract.transfer(to, amount);
   const receipt = await tx.wait();
-  
+
   if (receipt.status === 0) {
     throw new Error('Transaction failed');
   }
@@ -575,7 +544,7 @@ try {
 ```typescript
 // Always estimate + buffer
 const estimate = await contract.transfer.estimateGas(to, amount);
-const gasLimit = estimate * 120n / 100n; // 20% buffer
+const gasLimit = (estimate * 120n) / 100n; // 20% buffer
 
 const tx = await contract.transfer(to, amount, { gasLimit });
 ```
@@ -588,30 +557,24 @@ const MULTICALL_ABI = [
   'function aggregate(tuple(address target, bytes callData)[] calls) view returns (uint256 blockNumber, bytes[] returnData)',
 ];
 
-const multicall = new ethers.Contract(
-  '0xcA11bde05977b3631167028862bE2a173976CA11',
-  MULTICALL_ABI,
-  provider
-);
+const multicall = new ethers.Contract('0xcA11bde05977b3631167028862bE2a173976CA11', MULTICALL_ABI, provider);
 
 const erc20Interface = new ethers.Interface(ERC20_ABI);
 
-const calls = addresses.map(address => ({
+const calls = addresses.map((address) => ({
   target: USDC,
   callData: erc20Interface.encodeFunctionData('balanceOf', [address]),
 }));
 
 const [, results] = await multicall.aggregate(calls);
 
-const balances = results.map(result => 
-  erc20Interface.decodeFunctionResult('balanceOf', result)[0]
-);
+const balances = results.map((result) => erc20Interface.decodeFunctionResult('balanceOf', result)[0]);
 ```
 
 ---
 
 ## Next Steps
 
-1. **Build a dApp** - [Simple Token Project](../../../10-projects/beginner/simple-token/README.md)
+1. **Build a dApp** - [Simple Token Project](../../10-projects/beginner/simple-token/README.md)
 2. **Learn wagmi** - [wagmi Guide](../wagmi-viem/wagmi_guide.md)
-3. **DeFi Integration** - [Uniswap Guide](../../../05-defi-protocols/amm-dex/uniswap/uniswap_guide.md)
+3. **DeFi Integration** - [Uniswap Guide](../../05-defi-protocols/amm-dex/uniswap/uniswap_guide.md)

@@ -64,17 +64,17 @@ ETHERSCAN_API_KEY=your_etherscan_key
 Update `hardhat.config.ts`:
 
 ```typescript
-import { HardhatUserConfig } from "hardhat/config";
-import "@nomicfoundation/hardhat-toolbox";
-import * as dotenv from "dotenv";
+import { HardhatUserConfig } from 'hardhat/config';
+import '@nomicfoundation/hardhat-toolbox';
+import * as dotenv from 'dotenv';
 
 dotenv.config();
 
 const config: HardhatUserConfig = {
-  solidity: "0.8.20",
+  solidity: '0.8.20',
   networks: {
     sepolia: {
-      url: process.env.SEPOLIA_RPC_URL || "",
+      url: process.env.SEPOLIA_RPC_URL || '',
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
     },
   },
@@ -120,7 +120,7 @@ contract MyToken is ERC20, ERC20Burnable, Ownable {
         // Note: ERC-20 tokens have 18 decimals by default
         _mint(msg.sender, initialSupply * 10**decimals());
     }
-    
+
     /**
      * @notice Mint new tokens (only owner)
      * @param to Recipient address
@@ -145,80 +145,79 @@ npx hardhat compile
 Create `test/MyToken.test.ts`:
 
 ```typescript
-import { expect } from "chai";
-import { ethers } from "hardhat";
-import { MyToken } from "../typechain-types";
-import { SignerWithAddress } from "@nomicfoundation/hardhat-ethers/signers";
+import { expect } from 'chai';
+import { ethers } from 'hardhat';
+import { MyToken } from '../typechain-types';
+import { SignerWithAddress } from '@nomicfoundation/hardhat-ethers/signers';
 
-describe("MyToken", function () {
+describe('MyToken', function () {
   let token: MyToken;
   let owner: SignerWithAddress;
   let alice: SignerWithAddress;
-  
-  const TOKEN_NAME = "My First Token";
-  const TOKEN_SYMBOL = "MFT";
+
+  const TOKEN_NAME = 'My First Token';
+  const TOKEN_SYMBOL = 'MFT';
   const INITIAL_SUPPLY = 1000000; // 1 million tokens
-  
+
   beforeEach(async function () {
     [owner, alice] = await ethers.getSigners();
-    
-    const MyToken = await ethers.getContractFactory("MyToken");
+
+    const MyToken = await ethers.getContractFactory('MyToken');
     token = await MyToken.deploy(TOKEN_NAME, TOKEN_SYMBOL, INITIAL_SUPPLY);
   });
-  
-  describe("Deployment", function () {
-    it("Should have correct name and symbol", async function () {
+
+  describe('Deployment', function () {
+    it('Should have correct name and symbol', async function () {
       expect(await token.name()).to.equal(TOKEN_NAME);
       expect(await token.symbol()).to.equal(TOKEN_SYMBOL);
     });
-    
-    it("Should mint initial supply to owner", async function () {
+
+    it('Should mint initial supply to owner', async function () {
       const expectedSupply = ethers.parseEther(INITIAL_SUPPLY.toString());
       expect(await token.balanceOf(owner.address)).to.equal(expectedSupply);
       expect(await token.totalSupply()).to.equal(expectedSupply);
     });
-    
-    it("Should set owner correctly", async function () {
+
+    it('Should set owner correctly', async function () {
       expect(await token.owner()).to.equal(owner.address);
     });
   });
-  
-  describe("Transfers", function () {
-    it("Should transfer tokens", async function () {
-      const amount = ethers.parseEther("100");
-      
+
+  describe('Transfers', function () {
+    it('Should transfer tokens', async function () {
+      const amount = ethers.parseEther('100');
+
       await token.transfer(alice.address, amount);
-      
+
       expect(await token.balanceOf(alice.address)).to.equal(amount);
     });
   });
-  
-  describe("Minting", function () {
-    it("Should allow owner to mint", async function () {
-      const amount = ethers.parseEther("1000");
-      
+
+  describe('Minting', function () {
+    it('Should allow owner to mint', async function () {
+      const amount = ethers.parseEther('1000');
+
       await token.mint(alice.address, amount);
-      
+
       expect(await token.balanceOf(alice.address)).to.equal(amount);
     });
-    
-    it("Should reject minting from non-owner", async function () {
-      await expect(
-        token.connect(alice).mint(alice.address, 1000)
-      ).to.be.revertedWithCustomError(token, "OwnableUnauthorizedAccount");
+
+    it('Should reject minting from non-owner', async function () {
+      await expect(token.connect(alice).mint(alice.address, 1000)).to.be.revertedWithCustomError(
+        token,
+        'OwnableUnauthorizedAccount'
+      );
     });
   });
-  
-  describe("Burning", function () {
-    it("Should allow burning tokens", async function () {
-      const burnAmount = ethers.parseEther("100");
+
+  describe('Burning', function () {
+    it('Should allow burning tokens', async function () {
+      const burnAmount = ethers.parseEther('100');
       const initialBalance = await token.balanceOf(owner.address);
-      
+
       await token.burn(burnAmount);
-      
-      expect(await token.balanceOf(owner.address)).to.equal(
-        initialBalance - burnAmount
-      );
+
+      expect(await token.balanceOf(owner.address)).to.equal(initialBalance - burnAmount);
     });
   });
 });
@@ -245,41 +244,41 @@ npx hardhat test
 Create `scripts/deploy.ts`:
 
 ```typescript
-import { ethers } from "hardhat";
+import { ethers } from 'hardhat';
 
 async function main() {
   const [deployer] = await ethers.getSigners();
-  
-  console.log("Deploying with account:", deployer.address);
-  
+
+  console.log('Deploying with account:', deployer.address);
+
   const balance = await ethers.provider.getBalance(deployer.address);
-  console.log("Account balance:", ethers.formatEther(balance), "ETH");
-  
+  console.log('Account balance:', ethers.formatEther(balance), 'ETH');
+
   // Token parameters
-  const name = "My First Token";
-  const symbol = "MFT";
+  const name = 'My First Token';
+  const symbol = 'MFT';
   const initialSupply = 1000000; // 1 million tokens
-  
-  console.log("\nDeploying MyToken...");
-  
-  const MyToken = await ethers.getContractFactory("MyToken");
+
+  console.log('\nDeploying MyToken...');
+
+  const MyToken = await ethers.getContractFactory('MyToken');
   const token = await MyToken.deploy(name, symbol, initialSupply);
-  
+
   await token.waitForDeployment();
-  
+
   const address = await token.getAddress();
-  console.log("MyToken deployed to:", address);
-  
-  console.log("\nToken Details:");
-  console.log("  Name:", await token.name());
-  console.log("  Symbol:", await token.symbol());
-  console.log("  Total Supply:", ethers.formatEther(await token.totalSupply()));
-  
-  console.log("\n✅ Deployment complete!");
+  console.log('MyToken deployed to:', address);
+
+  console.log('\nToken Details:');
+  console.log('  Name:', await token.name());
+  console.log('  Symbol:', await token.symbol());
+  console.log('  Total Supply:', ethers.formatEther(await token.totalSupply()));
+
+  console.log('\n✅ Deployment complete!');
   console.log(`\nView on Etherscan: https://sepolia.etherscan.io/address/${address}`);
-  
+
   // Verification instructions
-  console.log("\nTo verify contract, run:");
+  console.log('\nTo verify contract, run:');
   console.log(`npx hardhat verify --network sepolia ${address} "${name}" "${symbol}" ${initialSupply}`);
 }
 
@@ -317,17 +316,17 @@ npx hardhat console --network sepolia
 
 ```javascript
 // In console
-const Token = await ethers.getContractFactory("MyToken");
-const token = Token.attach("YOUR_CONTRACT_ADDRESS");
+const Token = await ethers.getContractFactory('MyToken');
+const token = Token.attach('YOUR_CONTRACT_ADDRESS');
 
 // Check balance
-const balance = await token.balanceOf("YOUR_ADDRESS");
-console.log("Balance:", ethers.formatEther(balance));
+const balance = await token.balanceOf('YOUR_ADDRESS');
+console.log('Balance:', ethers.formatEther(balance));
 
 // Transfer tokens
-const tx = await token.transfer("RECIPIENT_ADDRESS", ethers.parseEther("100"));
+const tx = await token.transfer('RECIPIENT_ADDRESS', ethers.parseEther('100'));
 await tx.wait();
-console.log("Transfer complete!");
+console.log('Transfer complete!');
 ```
 
 ### Add Token to MetaMask
@@ -363,7 +362,7 @@ You've successfully:
 
 2. **Try the next project:**
 
-   - [NFT Minting](../nft-minting/README.md)
+   - NFT Minting
 
 3. **Learn more:**
 
