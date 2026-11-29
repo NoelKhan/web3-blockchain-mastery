@@ -8,7 +8,6 @@ out/
 
 # Node modules
 node_modules/
-package-lock.json
 
 # Environment and credentials (NEVER commit!)
 .env

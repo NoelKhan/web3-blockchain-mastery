@@ -42,19 +42,19 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import "@aave/v3-core/contracts/flashloan/base/FlashLoanSimpleReceiverBase.sol";
-import "@aave/v3-core/contracts/interfaces/IPoolAddressesProvider.sol";
+import "@aave/core-v3/contracts/flashloan/base/FlashLoanSimpleReceiverBase.sol";
+import "@aave/core-v3/contracts/interfaces/IPoolAddressesProvider.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
 contract AaveFlashLoan is FlashLoanSimpleReceiverBase {
     address public owner;
-    
-    constructor(address _provider) 
-        FlashLoanSimpleReceiverBase(IPoolAddressesProvider(_provider)) 
+
+    constructor(address _provider)
+        FlashLoanSimpleReceiverBase(IPoolAddressesProvider(_provider))
     {
         owner = msg.sender;
     }
-    
+
     /**
      * @notice Request a flash loan
      * @param asset Token to borrow
@@ -62,10 +62,10 @@ contract AaveFlashLoan is FlashLoanSimpleReceiverBase {
      */
     function requestFlashLoan(address asset, uint256 amount) external {
         require(msg.sender == owner, "Not owner");
-        
+
         bytes memory params = "";  // Custom data to pass
         uint16 referralCode = 0;
-        
+
         POOL.flashLoanSimple(
             address(this),  // Receiver
             asset,          // Asset to borrow
@@ -74,7 +74,7 @@ contract AaveFlashLoan is FlashLoanSimpleReceiverBase {
             referralCode
         );
     }
-    
+
     /**
      * @notice Called by Aave after receiving funds
      * @dev Must repay loan + premium by end of function
@@ -88,24 +88,24 @@ contract AaveFlashLoan is FlashLoanSimpleReceiverBase {
     ) external override returns (bool) {
         require(msg.sender == address(POOL), "Only pool");
         require(initiator == address(this), "Invalid initiator");
-        
+
         // ═══════════════════════════════════════════════════════
         // YOUR ARBITRAGE/LIQUIDATION LOGIC HERE
         // ═══════════════════════════════════════════════════════
-        
+
         // Example: You now have `amount` of `asset`
         // Do something profitable...
-        
+
         // ═══════════════════════════════════════════════════════
         // REPAY LOAN
         // ═══════════════════════════════════════════════════════
-        
+
         uint256 amountOwed = amount + premium;
         IERC20(asset).approve(address(POOL), amountOwed);
-        
+
         return true;  // Must return true for success
     }
-    
+
     // Withdraw profits
     function withdraw(address token) external {
         require(msg.sender == owner, "Not owner");
@@ -127,24 +127,24 @@ import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
 contract UniswapFlashLoan is IUniswapV3FlashCallback {
     address public owner;
-    
+
     struct FlashCallbackData {
         address token0;
         address token1;
         address pool;
     }
-    
+
     constructor() {
         owner = msg.sender;
     }
-    
+
     function initiateFlash(
         address pool,
         uint256 amount0,
         uint256 amount1
     ) external {
         require(msg.sender == owner, "Not owner");
-        
+
         IUniswapV3Pool(pool).flash(
             address(this),
             amount0,
@@ -156,7 +156,7 @@ contract UniswapFlashLoan is IUniswapV3FlashCallback {
             }))
         );
     }
-    
+
     function uniswapV3FlashCallback(
         uint256 fee0,
         uint256 fee1,
@@ -164,12 +164,12 @@ contract UniswapFlashLoan is IUniswapV3FlashCallback {
     ) external override {
         FlashCallbackData memory decoded = abi.decode(data, (FlashCallbackData));
         require(msg.sender == decoded.pool, "Invalid caller");
-        
+
         // ═══════════════════════════════════════════════════════
         // YOUR LOGIC HERE
         // You have the borrowed tokens
         // ═══════════════════════════════════════════════════════
-        
+
         // Repay with fees
         if (fee0 > 0) {
             IERC20(decoded.token0).transfer(decoded.pool, fee0 + IERC20(decoded.token0).balanceOf(address(this)));
@@ -187,13 +187,13 @@ contract UniswapFlashLoan is IUniswapV3FlashCallback {
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import "@aave/v3-core/contracts/flashloan/base/FlashLoanSimpleReceiverBase.sol";
+import "@aave/core-v3/contracts/flashloan/base/FlashLoanSimpleReceiverBase.sol";
 import "@uniswap/v2-periphery/contracts/interfaces/IUniswapV2Router02.sol";
 
 contract FlashArbitrage is FlashLoanSimpleReceiverBase {
     IUniswapV2Router02 public immutable dexA;  // e.g., Uniswap
     IUniswapV2Router02 public immutable dexB;  // e.g., Sushiswap
-    
+
     constructor(
         address _provider,
         address _dexA,
@@ -202,7 +202,7 @@ contract FlashArbitrage is FlashLoanSimpleReceiverBase {
         dexA = IUniswapV2Router02(_dexA);
         dexB = IUniswapV2Router02(_dexB);
     }
-    
+
     function executeOperation(
         address asset,
         uint256 amount,
@@ -211,14 +211,14 @@ contract FlashArbitrage is FlashLoanSimpleReceiverBase {
         bytes calldata params
     ) external override returns (bool) {
         require(msg.sender == address(POOL), "Only pool");
-        
+
         (address tokenB, uint256 minProfit) = abi.decode(params, (address, uint256));
-        
+
         // Step 1: Swap on DEX A (asset → tokenB)
         address[] memory pathA = new address[](2);
         pathA[0] = asset;
         pathA[1] = tokenB;
-        
+
         IERC20(asset).approve(address(dexA), amount);
         uint256[] memory amountsA = dexA.swapExactTokensForTokens(
             amount,
@@ -227,12 +227,12 @@ contract FlashArbitrage is FlashLoanSimpleReceiverBase {
             address(this),
             block.timestamp
         );
-        
+
         // Step 2: Swap back on DEX B (tokenB → asset)
         address[] memory pathB = new address[](2);
         pathB[0] = tokenB;
         pathB[1] = asset;
-        
+
         IERC20(tokenB).approve(address(dexB), amountsA[1]);
         uint256[] memory amountsB = dexB.swapExactTokensForTokens(
             amountsA[1],
@@ -241,14 +241,14 @@ contract FlashArbitrage is FlashLoanSimpleReceiverBase {
             address(this),
             block.timestamp
         );
-        
+
         // Verify profit
         uint256 amountOwed = amount + premium;
         require(amountsB[1] >= amountOwed + minProfit, "Not profitable");
-        
+
         // Repay
         IERC20(asset).approve(address(POOL), amountOwed);
-        
+
         return true;
     }
 }
@@ -288,13 +288,13 @@ contract FlashArbitrage is FlashLoanSimpleReceiverBase {
 
 ## Flash Loan Providers
 
-| Provider | Fee | Max Amount |
-|----------|-----|------------|
-| Aave V3 | 0.05% | Pool liquidity |
+| Provider   | Fee                | Max Amount     |
+| ---------- | ------------------ | -------------- |
+| Aave V3    | 0.05%              | Pool liquidity |
 | Uniswap V3 | Pool fee (0.05-1%) | Pool liquidity |
-| dYdX | Free | Pool liquidity |
-| Balancer | 0% (protocol fee) | Pool liquidity |
-| Maker | 0% | DAI in surplus |
+| dYdX       | Free               | Pool liquidity |
+| Balancer   | 0% (protocol fee)  | Pool liquidity |
+| Maker      | 0%                 | DAI in surplus |
 
 ## Security Considerations
 
@@ -310,14 +310,14 @@ contract FlashArbitrage is FlashLoanSimpleReceiverBase {
 // 3. Protection
 contract Protected {
     bool private locked;
-    
+
     modifier noFlashLoan() {
         require(!locked, "Flash loan detected");
         locked = true;
         _;
         locked = false;
     }
-    
+
     // Use TWAP oracles instead of spot prices
     // Add time delays for large operations
 }
@@ -326,31 +326,29 @@ contract Protected {
 ## Testing Flash Loans
 
 ```typescript
-import { ethers } from "hardhat";
+import { ethers } from 'hardhat';
 
-describe("Flash Loan", function () {
-  it("Should execute arbitrage", async function () {
+describe('Flash Loan', function () {
+  it('Should execute arbitrage', async function () {
     // Fork mainnet
     await hre.network.provider.request({
-      method: "hardhat_reset",
-      params: [{
-        forking: {
-          jsonRpcUrl: process.env.MAINNET_RPC,
-          blockNumber: 18000000,
+      method: 'hardhat_reset',
+      params: [
+        {
+          forking: {
+            jsonRpcUrl: process.env.MAINNET_RPC,
+            blockNumber: 18000000,
+          },
         },
-      }],
+      ],
     });
-    
+
     // Deploy arbitrage contract
-    const Arb = await ethers.getContractFactory("FlashArbitrage");
-    const arb = await Arb.deploy(
-      AAVE_POOL_PROVIDER,
-      UNISWAP_ROUTER,
-      SUSHI_ROUTER
-    );
-    
+    const Arb = await ethers.getContractFactory('FlashArbitrage');
+    const arb = await Arb.deploy(AAVE_POOL_PROVIDER, UNISWAP_ROUTER, SUSHI_ROUTER);
+
     // Execute (will revert if not profitable)
-    await arb.requestFlashLoan(USDC, ethers.parseUnits("1000000", 6));
+    await arb.requestFlashLoan(USDC, ethers.parseUnits('1000000', 6));
   });
 });
 ```

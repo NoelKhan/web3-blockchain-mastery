@@ -149,7 +149,7 @@ contract SimpleStaking is ReentrancyGuard, Ownable {
      * @notice Withdraw staked tokens
      * @param amount Amount to withdraw
      */
-    function withdraw(uint256 amount) external nonReentrant updateReward(msg.sender) {
+    function withdraw(uint256 amount) public nonReentrant updateReward(msg.sender) {
         if (amount == 0) revert ZeroAmount();
         
         balanceOf[msg.sender] -= amount;
@@ -163,7 +163,7 @@ contract SimpleStaking is ReentrancyGuard, Ownable {
     /**
      * @notice Claim earned rewards
      */
-    function claimRewards() external nonReentrant updateReward(msg.sender) {
+    function claimRewards() public nonReentrant updateReward(msg.sender) {
         uint256 reward = rewards[msg.sender];
         
         if (reward > 0) {
