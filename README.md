@@ -4,94 +4,41 @@
 
 ## 🎯 What You'll Master
 
-| Skill Area | Topics |
-|------------|--------|
+| Skill Area                  | Topics                                                  |
+| --------------------------- | ------------------------------------------------------- |
 | **Blockchain Fundamentals** | Cryptography, consensus, Bitcoin, Ethereum architecture |
-| **Smart Contracts** | Solidity, Vyper, security patterns, gas optimization |
-| **Development Tools** | Hardhat, Foundry, testing, deployment pipelines |
-| **Web3 Frontend** | ethers.js, wagmi, wallet integration, dApps |
-| **DeFi Protocols** | AMMs, lending, yield farming, flash loans |
-| **NFTs & Tokens** | ERC-20, ERC-721, ERC-1155, marketplaces |
-| **Layer 2 Scaling** | Optimistic rollups, ZK rollups, bridges |
-| **Security** | Auditing, vulnerabilities, fuzzing, formal verification |
+| **Smart Contracts**         | Solidity, Vyper, security patterns, gas optimization    |
+| **Development Tools**       | Hardhat, Foundry, testing, deployment pipelines         |
+| **Web3 Frontend**           | ethers.js, wagmi, wallet integration, dApps             |
+| **DeFi Protocols**          | AMMs, lending, yield farming, flash loans               |
+| **NFTs & Tokens**           | ERC-20, ERC-721, ERC-1155, marketplaces                 |
+| **Layer 2 Scaling**         | Optimistic rollups, ZK rollups, bridges                 |
+| **Security**                | Auditing, vulnerabilities, fuzzing, formal verification |
 
 ## 📁 Project Structure
 
 ```
 web3-blockchain-mastery/
-├── 01-blockchain-fundamentals/    # Core blockchain concepts
-│   ├── cryptography/              # Hash functions, signatures, keys
-│   ├── consensus-mechanisms/      # PoW, PoS, BFT variants
-│   ├── blockchain-architecture/   # Blocks, transactions, state
-│   ├── bitcoin-deep-dive/         # Bitcoin internals
-│   └── ethereum-deep-dive/        # EVM, accounts, gas
-│
-├── 02-smart-contracts/            # Contract development
-│   ├── solidity-basics/           # Syntax, types, functions
-│   ├── solidity-advanced/         # Assembly, patterns, libraries
-│   ├── vyper/                     # Python-like contracts
-│   ├── security-patterns/         # Safe coding practices
-│   ├── gas-optimization/          # Efficient contracts
-│   └── upgradeable-contracts/     # Proxy patterns
-│
-├── 03-development-tools/          # Dev environment
-│   ├── hardhat/                   # Testing, deployment
-│   ├── foundry/                   # Fast Solidity toolkit
-│   ├── remix/                     # Browser IDE
-│   └── tenderly/                  # Debugging & monitoring
-│
-├── 04-web3-frontend/              # dApp development
-│   ├── ethersjs/                  # Ethereum library
-│   ├── wagmi-viem/                # React hooks for Ethereum
-│   ├── rainbowkit/                # Wallet connection UI
-│   └── transaction-handling/      # TX lifecycle
-│
-├── 05-defi-protocols/             # Decentralized Finance
-│   ├── amm-dex/                   # Uniswap, Curve, Balancer
-│   ├── lending/                   # Aave, Compound
-│   ├── stablecoins/               # DAI, USDC mechanics
-│   ├── yield-farming/             # Liquidity incentives
-│   └── flash-loans/               # Atomic borrowing
-│
-├── 06-nfts-and-tokens/            # Token standards
-│   ├── erc20-tokens/              # Fungible tokens
-│   ├── erc721-nfts/               # Non-fungible tokens
-│   ├── erc1155-multi-token/       # Multi-token standard
-│   └── marketplaces/              # OpenSea, Blur mechanics
-│
-├── 07-layer2-scaling/             # Scaling solutions
-│   ├── optimistic-rollups/        # Optimism, Arbitrum
-│   ├── zk-rollups/                # zkSync, StarkNet
-│   ├── sidechains/                # Polygon PoS
-│   └── bridges/                   # Cross-chain transfers
-│
-├── 08-advanced-concepts/          # Expert topics
-│   ├── mev/                       # Maximal extractable value
-│   ├── account-abstraction/       # ERC-4337
-│   ├── oracles/                   # Chainlink, Pyth
-│   └── governance-daos/           # On-chain governance
-│
-├── 09-security/                   # Security & auditing
-│   ├── common-vulnerabilities/    # Reentrancy, overflow, etc.
-│   ├── audit-techniques/          # Manual review process
-│   ├── fuzzing-testing/           # Automated testing
-│   └── formal-verification/       # Mathematical proofs
-│
-├── 10-projects/                   # Hands-on projects
-│   ├── beginner/                  # Token, NFT, wallet
-│   ├── intermediate/              # DEX, lending, DAO
-│   ├── advanced/                  # Bridge, ZK, MEV
-│   └── capstone/                  # Full protocol
-│
-├── 11-tools-infrastructure/       # Ecosystem tools
-│   ├── indexers/                  # The Graph, Subsquid
-│   ├── node-providers/            # Alchemy, Infura
-│   └── ipfs-arweave/              # Decentralized storage
-│
-├── 12-interview-prep/             # Job preparation
-├── contracts/                     # Smart contract code
-├── frontend-templates/            # dApp templates
-└── scripts/                       # Utility scripts
+├── 01-blockchain-fundamentals/   # Cryptography, consensus, the EVM
+├── 02-smart-contracts/           # Solidity basics to advanced, security, gas, upgrades
+├── 03-development-tools/         # Hardhat, Foundry, ethers.js
+├── 04-web3-frontend/             # ethers.js, wagmi and viem
+├── 04-defi-development/          # Building an AMM and NFT contracts
+├── 05-defi-protocols/            # AMMs, lending, flash loans, yield farming
+├── 05-security/                  # Smart contract auditing
+├── 06-nfts-and-tokens/           # Token standards
+├── 06-layer2-solutions/          # Python layer 2 models
+├── 07-layer2-scaling/            # Scaling guide
+├── 07-defi-analytics/            # Python DeFi analytics
+├── 08-advanced-concepts/         # MEV, account abstraction, oracles, DAOs, cross-chain
+├── 09-security/                  # Vulnerabilities, audit techniques, fuzzing
+├── 10-projects/                  # Beginner, intermediate, advanced and capstone briefs
+├── 11-tools-and-infrastructure/  # IPFS and Arweave, node providers, The Graph
+├── 12-appendix/                  # Cheatsheets
+├── 12-interview-prep/            # Interview questions
+├── contracts/                    # Solidity contracts compiled and tested with Hardhat
+├── test/                         # Hardhat and Foundry tests
+└── scripts/                      # Utility scripts
 ```
 
 ## 🚀 Quick Start
@@ -147,23 +94,23 @@ open 01-blockchain-fundamentals/cryptography/cryptography_guide.md
 
 ## 📖 Key Resources
 
-| Resource | Type | Link |
-|----------|------|------|
-| Ethereum Docs | Official | ethereum.org/developers |
-| Solidity Docs | Official | docs.soliditylang.org |
-| OpenZeppelin | Contracts | openzeppelin.com/contracts |
-| Foundry Book | Tooling | book.getfoundry.sh |
-| Damn Vulnerable DeFi | CTF | damnvulnerabledefi.xyz |
+| Resource             | Type      | Link                       |
+| -------------------- | --------- | -------------------------- |
+| Ethereum Docs        | Official  | ethereum.org/developers    |
+| Solidity Docs        | Official  | docs.soliditylang.org      |
+| OpenZeppelin         | Contracts | openzeppelin.com/contracts |
+| Foundry Book         | Tooling   | book.getfoundry.sh         |
+| Damn Vulnerable DeFi | CTF       | damnvulnerabledefi.xyz     |
 
 ## 💰 Career Opportunities
 
-| Role | Salary Range (USD) | Focus |
-|------|-------------------|-------|
-| Smart Contract Dev | $120k - $250k | Writing secure contracts |
-| Web3 Frontend Dev | $100k - $200k | dApp interfaces |
-| Protocol Engineer | $150k - $350k | Core protocol development |
-| Security Auditor | $150k - $400k+ | Finding vulnerabilities |
-| MEV Researcher | $200k - $500k+ | Extracting value |
+| Role               | Salary Range (USD) | Focus                     |
+| ------------------ | ------------------ | ------------------------- |
+| Smart Contract Dev | $120k - $250k      | Writing secure contracts  |
+| Web3 Frontend Dev  | $100k - $200k      | dApp interfaces           |
+| Protocol Engineer  | $150k - $350k      | Core protocol development |
+| Security Auditor   | $150k - $400k+     | Finding vulnerabilities   |
+| MEV Researcher     | $200k - $500k+     | Extracting value          |
 
 ---
 
