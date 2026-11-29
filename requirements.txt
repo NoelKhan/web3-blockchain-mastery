@@ -2,46 +2,46 @@
 #Python tools for blockchain development and Web3 integration
 
 #Core dependencies
-numpy>=1.24.0
-pandas>=2.0.0
-matplotlib>=3.7.0
+numpy>=1.26.4
+pandas>=2.3.3
+matplotlib>=3.11.2
 
 #Blockchain
-web3>=6.11.0 #Web3.py - Ethereum eth - account>=0.10.0 #Ethereum accounts
-eth-utils>=2.3.0
+web3>=6.20.4 #Web3.py - Ethereum eth - account>=0.10.0 #Ethereum accounts
+eth-utils>=2.3.2
 
 #Smart contract interaction
-py-solc-x>=2.0.0 #Solidity compiler
+py-solc-x>=2.1.0 #Solidity compiler
 brownie>=1.19.0 #Smart contract framework
 
 #IPFS
 ipfshttpclient>=0.8.0 #IPFS client
 
 #Cryptography
-cryptography>=41.0.0
-pycryptodome>=3.19.0
+cryptography>=41.0.7
+pycryptodome>=3.24.1
 
 #API frameworks
-flask>=3.0.0
-fastapi>=0.104.0
-uvicorn>=0.24.0
+flask>=3.1.3
+fastapi>=0.165.0
+uvicorn>=0.54.0
 
 #Database
-sqlalchemy>=2.0.0
-redis>=5.0.0
+sqlalchemy>=2.1.9
+redis>=5.3.1
 
 #Data visualization
-seaborn>=0.12.0
-plotly>=5.17.0
+seaborn>=0.13.2
+plotly>=5.24.1
 
 #Testing
-pytest>=7.4.0
-pytest-asyncio>=0.21.0
+pytest>=7.4.4
+pytest-asyncio>=0.26.0
 
 #Utilities
-pyyaml>=6.0.1
-python-dotenv>=1.0.0
-requests>=2.31.0
+pyyaml>=6.0.4
+python-dotenv>=1.2.4
+requests>=2.34.2
 
 #Note : For complete Web3 development:
 #- Hardhat : npm install -- save - dev hardhat
