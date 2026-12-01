@@ -24,7 +24,7 @@ pycryptodome>=3.24.1
 #API frameworks
 flask>=3.1.3
 fastapi>=0.165.0
-uvicorn>=0.54.0
+uvicorn>=0.55.0
 
 #Database
 sqlalchemy>=2.1.9
