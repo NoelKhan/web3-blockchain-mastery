@@ -1,50 +1,8 @@
-#Web3 &Blockchain Mastery
-#Python tools for blockchain development and Web3 integration
+# Packages the Python scripts import. tests/test_scripts_run.py runs every script with these.
+matplotlib>=3.9
+numpy>=2.0
+scipy>=1.13
 
-#Core dependencies
-numpy>=1.26.4
-pandas>=2.3.3
-matplotlib>=3.11.2
-
-#Blockchain
-web3>=6.20.4 #Web3.py - Ethereum eth - account>=0.10.0 #Ethereum accounts
-eth-utils>=2.3.2
-
-#Smart contract interaction
-py-solc-x>=2.1.0 #Solidity compiler
-brownie>=1.19.0 #Smart contract framework
-
-#IPFS
-ipfshttpclient>=0.8.0 #IPFS client
-
-#Cryptography
-cryptography>=41.0.7
-pycryptodome>=3.24.1
-
-#API frameworks
-flask>=3.1.3
-fastapi>=0.165.0
-uvicorn>=0.54.0
-
-#Database
-sqlalchemy>=2.1.9
-redis>=5.3.1
-
-#Data visualization
-seaborn>=0.13.2
-plotly>=5.24.1
-
-#Testing
-pytest>=7.4.4
-pytest-asyncio>=0.26.0
-
-#Utilities
-pyyaml>=6.0.4
-python-dotenv>=1.2.4
-requests>=2.34.2
-
-#Note : For complete Web3 development:
-#- Hardhat : npm install -- save - dev hardhat
-#- Foundry : https: //book.getfoundry.sh/
-#- Ganache : npm install - g ganache
-#- MetaMask : Browser extension
+# Not needed by the scripts here, but useful for your own Web3 work in Python:
+# web3, eth-account, py-solc-x. The Solidity side uses Hardhat and Foundry
+# (see package.json and foundry.toml).

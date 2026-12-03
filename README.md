@@ -19,7 +19,7 @@
 
 ```
 web3-blockchain-mastery/
-├── 01-blockchain-fundamentals/   # Cryptography, consensus, the EVM
+├── 01-blockchain-fundamentals/   # Cryptography, consensus, the EVM, with Python simulations
 ├── 02-smart-contracts/           # Solidity basics to advanced, security, gas, upgrades
 ├── 03-development-tools/         # Hardhat, Foundry, ethers.js
 ├── 04-web3-frontend/             # ethers.js, wagmi and viem
@@ -38,6 +38,7 @@ web3-blockchain-mastery/
 ├── 12-interview-prep/            # Interview questions
 ├── contracts/                    # Solidity contracts compiled and tested with Hardhat
 ├── test/                         # Hardhat and Foundry tests
+├── tests/                        # Python smoke test: every script runs cleanly
 └── scripts/                      # Utility scripts
 ```
 
@@ -57,6 +58,24 @@ foundryup
 
 # Start with fundamentals
 open 01-blockchain-fundamentals/cryptography/cryptography_guide.md
+```
+
+### Python simulations
+
+`01-blockchain-fundamentals/` has runnable Python models of the ideas in the guides:
+
+| Script                                          | What it simulates                                             |
+| ----------------------------------------------- | ------------------------------------------------------------- |
+| `cryptography/blockchain_fundamentals.py`       | SHA-256 avalanche, Merkle proofs, proof of work, ECDSA, UTXOs |
+| `cryptography/zk_proof_sim.py`                  | An interactive zero-knowledge proof                           |
+| `consensus-mechanisms/blockchain_consensus.py`  | Merkle trees, proof of work, proof of stake, PBFT             |
+| `consensus-mechanisms/distributed_consensus.py` | Raft elections, Paxos, vector clocks, gossip                  |
+| `ethereum-deep-dive/evm_simulator.py`           | A stack-based EVM running bytecode, ERC-20 and ERC-721        |
+
+```bash
+pip install -r requirements.txt
+python 01-blockchain-fundamentals/consensus-mechanisms/distributed_consensus.py
+pytest tests            # runs every script headless
 ```
 
 ## 📚 Learning Paths
