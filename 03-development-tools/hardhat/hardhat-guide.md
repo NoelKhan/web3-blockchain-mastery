@@ -2,21 +2,21 @@
 
 ## Table of Contents
 
-1. [Introduction to Hardhat](#introduction)
-2. [Project Setup](#setup)
-3. [Smart Contract Development](#development)
-4. [Testing Framework](#testing)
-5. [Deployment & Networks](#deployment)
-6. [Hardhat Console & Tasks](#console-tasks)
-7. [Debugging & Tracing](#debugging)
-8. [Essential Plugins](#plugins)
-9. [Mainnet Forking](#forking)
-10. [Advanced Configuration](#advanced-config)
-11. [Complete Project Example](#complete-example)
+1. [Introduction to Hardhat](#1-introduction-to-hardhat)
+2. [Project Setup](#2-project-setup)
+3. [Smart Contract Development](#3-smart-contract-development)
+4. [Testing Framework](#4-testing-framework)
+5. [Deployment & Networks](#5-deployment--networks)
+6. [Hardhat Console & Tasks](#6-hardhat-console--tasks)
+7. [Debugging & Tracing](#7-debugging--tracing)
+8. [Essential Plugins](#8-essential-plugins)
+9. [Mainnet Forking](#9-mainnet-forking)
+10. [Advanced Configuration](#10-advanced-configuration)
+11. [Complete Project Example](#11-complete-project-example)
 
 ---
 
-## 1. Introduction to Hardhat {#introduction}
+## 1. Introduction to Hardhat
 
 Hardhat is a development environment for Ethereum that helps developers compile, deploy, test, and debug smart contracts. It provides a flexible and extensible framework with powerful tooling.
 
@@ -44,7 +44,7 @@ npm --version
 
 ---
 
-## 2. Project Setup {#setup}
+## 2. Project Setup
 
 ### Initialize New Project
 
@@ -100,13 +100,13 @@ npm install --save-dev solidity-coverage
 
 ```typescript
 // hardhat.config.ts
-import { HardhatUserConfig } from "hardhat/config";
-import "@nomicfoundation/hardhat-toolbox";
-import "dotenv/config";
+import { HardhatUserConfig } from 'hardhat/config';
+import '@nomicfoundation/hardhat-toolbox';
+import 'dotenv/config';
 
 const config: HardhatUserConfig = {
   solidity: {
-    version: "0.8.20",
+    version: '0.8.20',
     settings: {
       optimizer: {
         enabled: true,
@@ -119,14 +119,14 @@ const config: HardhatUserConfig = {
       chainId: 31337,
     },
     localhost: {
-      url: "http://127.0.0.1:8545",
+      url: 'http://127.0.0.1:8545',
     },
   },
   paths: {
-    sources: "./contracts",
-    tests: "./test",
-    cache: "./cache",
-    artifacts: "./artifacts",
+    sources: './contracts',
+    tests: './test',
+    cache: './cache',
+    artifacts: './artifacts',
   },
 };
 
@@ -163,7 +163,7 @@ artifacts
 
 ---
 
-## 3. Smart Contract Development {#development}
+## 3. Smart Contract Development
 
 ### Sample Contract
 
@@ -178,51 +178,51 @@ contract Token {
     string public name;
     string public symbol;
     uint256 public totalSupply;
-    
+
     mapping(address => uint256) public balanceOf;
     mapping(address => mapping(address => uint256)) public allowance;
-    
+
     event Transfer(address indexed from, address indexed to, uint256 value);
     event Approval(address indexed owner, address indexed spender, uint256 value);
-    
+
     constructor(string memory _name, string memory _symbol, uint256 _initialSupply) {
         name = _name;
         symbol = _symbol;
         totalSupply = _initialSupply;
         balanceOf[msg.sender] = _initialSupply;
-        
+
         console.log("Deploying Token:", _name);
         console.log("Initial supply:", _initialSupply);
     }
-    
+
     function transfer(address _to, uint256 _value) public returns (bool) {
         require(balanceOf[msg.sender] >= _value, "Insufficient balance");
         require(_to != address(0), "Invalid address");
-        
+
         console.log("Transfer from %s to %s: %s", msg.sender, _to, _value);
-        
+
         balanceOf[msg.sender] -= _value;
         balanceOf[_to] += _value;
-        
+
         emit Transfer(msg.sender, _to, _value);
         return true;
     }
-    
+
     function approve(address _spender, uint256 _value) public returns (bool) {
         allowance[msg.sender][_spender] = _value;
         emit Approval(msg.sender, _spender, _value);
         return true;
     }
-    
+
     function transferFrom(address _from, address _to, uint256 _value) public returns (bool) {
         require(balanceOf[_from] >= _value, "Insufficient balance");
         require(allowance[_from][msg.sender] >= _value, "Insufficient allowance");
         require(_to != address(0), "Invalid address");
-        
+
         balanceOf[_from] -= _value;
         balanceOf[_to] += _value;
         allowance[_from][msg.sender] -= _value;
-        
+
         emit Transfer(_from, _to, _value);
         return true;
     }
@@ -261,18 +261,18 @@ contract Debug {
 
 ---
 
-## 4. Testing Framework {#testing}
+## 4. Testing Framework
 
 ### Basic Test Structure
 
 ```typescript
 // test/Token.test.ts
-import { expect } from "chai";
-import { ethers } from "hardhat";
-import { Token } from "../typechain-types";
-import { SignerWithAddress } from "@nomicfoundation/hardhat-ethers/signers";
+import { expect } from 'chai';
+import { ethers } from 'hardhat';
+import { Token } from '../typechain-types';
+import { SignerWithAddress } from '@nomicfoundation/hardhat-ethers/signers';
 
-describe("Token", function () {
+describe('Token', function () {
   let token: Token;
   let owner: SignerWithAddress;
   let addr1: SignerWithAddress;
@@ -283,76 +283,68 @@ describe("Token", function () {
     [owner, addr1, addr2] = await ethers.getSigners();
 
     // Deploy contract
-    const Token = await ethers.getContractFactory("Token");
-    token = await Token.deploy("MyToken", "MTK", ethers.parseEther("1000"));
+    const Token = await ethers.getContractFactory('Token');
+    token = await Token.deploy('MyToken', 'MTK', ethers.parseEther('1000'));
     await token.waitForDeployment();
   });
 
-  describe("Deployment", function () {
-    it("Should set the right name and symbol", async function () {
-      expect(await token.name()).to.equal("MyToken");
-      expect(await token.symbol()).to.equal("MTK");
+  describe('Deployment', function () {
+    it('Should set the right name and symbol', async function () {
+      expect(await token.name()).to.equal('MyToken');
+      expect(await token.symbol()).to.equal('MTK');
     });
 
-    it("Should assign total supply to owner", async function () {
+    it('Should assign total supply to owner', async function () {
       const ownerBalance = await token.balanceOf(owner.address);
       expect(await token.totalSupply()).to.equal(ownerBalance);
     });
   });
 
-  describe("Transfers", function () {
-    it("Should transfer tokens between accounts", async function () {
+  describe('Transfers', function () {
+    it('Should transfer tokens between accounts', async function () {
       // Transfer 50 tokens from owner to addr1
-      await token.transfer(addr1.address, ethers.parseEther("50"));
-      expect(await token.balanceOf(addr1.address)).to.equal(ethers.parseEther("50"));
+      await token.transfer(addr1.address, ethers.parseEther('50'));
+      expect(await token.balanceOf(addr1.address)).to.equal(ethers.parseEther('50'));
 
       // Transfer 50 tokens from addr1 to addr2
-      await token.connect(addr1).transfer(addr2.address, ethers.parseEther("50"));
-      expect(await token.balanceOf(addr2.address)).to.equal(ethers.parseEther("50"));
+      await token.connect(addr1).transfer(addr2.address, ethers.parseEther('50'));
+      expect(await token.balanceOf(addr2.address)).to.equal(ethers.parseEther('50'));
     });
 
     it("Should fail if sender doesn't have enough tokens", async function () {
       const initialOwnerBalance = await token.balanceOf(owner.address);
 
       // Try to send more tokens than available
-      await expect(
-        token.connect(addr1).transfer(owner.address, ethers.parseEther("1"))
-      ).to.be.revertedWith("Insufficient balance");
+      await expect(token.connect(addr1).transfer(owner.address, ethers.parseEther('1'))).to.be.revertedWith(
+        'Insufficient balance'
+      );
 
       // Owner balance shouldn't change
       expect(await token.balanceOf(owner.address)).to.equal(initialOwnerBalance);
     });
 
-    it("Should emit Transfer event", async function () {
-      await expect(token.transfer(addr1.address, ethers.parseEther("50")))
-        .to.emit(token, "Transfer")
-        .withArgs(owner.address, addr1.address, ethers.parseEther("50"));
+    it('Should emit Transfer event', async function () {
+      await expect(token.transfer(addr1.address, ethers.parseEther('50')))
+        .to.emit(token, 'Transfer')
+        .withArgs(owner.address, addr1.address, ethers.parseEther('50'));
     });
   });
 
-  describe("Allowances", function () {
-    it("Should approve tokens for delegated transfer", async function () {
-      await token.approve(addr1.address, ethers.parseEther("100"));
-      expect(await token.allowance(owner.address, addr1.address)).to.equal(
-        ethers.parseEther("100")
-      );
+  describe('Allowances', function () {
+    it('Should approve tokens for delegated transfer', async function () {
+      await token.approve(addr1.address, ethers.parseEther('100'));
+      expect(await token.allowance(owner.address, addr1.address)).to.equal(ethers.parseEther('100'));
     });
 
-    it("Should transfer tokens using transferFrom", async function () {
+    it('Should transfer tokens using transferFrom', async function () {
       // Approve addr1 to spend 100 tokens
-      await token.approve(addr1.address, ethers.parseEther("100"));
+      await token.approve(addr1.address, ethers.parseEther('100'));
 
       // addr1 transfers from owner to addr2
-      await token.connect(addr1).transferFrom(
-        owner.address,
-        addr2.address,
-        ethers.parseEther("50")
-      );
+      await token.connect(addr1).transferFrom(owner.address, addr2.address, ethers.parseEther('50'));
 
-      expect(await token.balanceOf(addr2.address)).to.equal(ethers.parseEther("50"));
-      expect(await token.allowance(owner.address, addr1.address)).to.equal(
-        ethers.parseEther("50")
-      );
+      expect(await token.balanceOf(addr2.address)).to.equal(ethers.parseEther('50'));
+      expect(await token.allowance(owner.address, addr1.address)).to.equal(ethers.parseEther('50'));
     });
   });
 });
@@ -362,21 +354,21 @@ describe("Token", function () {
 
 ```typescript
 // test/AdvancedToken.test.ts
-import { time, loadFixture } from "@nomicfoundation/hardhat-toolbox/network-helpers";
+import { time, loadFixture } from '@nomicfoundation/hardhat-toolbox/network-helpers';
 
-describe("Advanced Token Tests", function () {
+describe('Advanced Token Tests', function () {
   // Fixture for reusable setup
   async function deployTokenFixture() {
     const [owner, addr1, addr2] = await ethers.getSigners();
-    const Token = await ethers.getContractFactory("Token");
-    const token = await Token.deploy("MyToken", "MTK", ethers.parseEther("1000"));
+    const Token = await ethers.getContractFactory('Token');
+    const token = await Token.deploy('MyToken', 'MTK', ethers.parseEther('1000'));
     await token.waitForDeployment();
-    
+
     return { token, owner, addr1, addr2 };
   }
 
-  describe("Time-based tests", function () {
-    it("Should handle time-locked operations", async function () {
+  describe('Time-based tests', function () {
+    it('Should handle time-locked operations', async function () {
       const { token } = await loadFixture(deployTokenFixture);
 
       // Increase time by 1 day
@@ -386,52 +378,47 @@ describe("Advanced Token Tests", function () {
     });
   });
 
-  describe("Snapshot tests", function () {
-    it("Should revert state changes", async function () {
+  describe('Snapshot tests', function () {
+    it('Should revert state changes', async function () {
       const { token, owner, addr1 } = await loadFixture(deployTokenFixture);
 
-      const snapshot = await ethers.provider.send("evm_snapshot", []);
+      const snapshot = await ethers.provider.send('evm_snapshot', []);
 
-      await token.transfer(addr1.address, ethers.parseEther("100"));
-      expect(await token.balanceOf(addr1.address)).to.equal(ethers.parseEther("100"));
+      await token.transfer(addr1.address, ethers.parseEther('100'));
+      expect(await token.balanceOf(addr1.address)).to.equal(ethers.parseEther('100'));
 
       // Revert to snapshot
-      await ethers.provider.send("evm_revert", [snapshot]);
+      await ethers.provider.send('evm_revert', [snapshot]);
 
       // State should be restored
       expect(await token.balanceOf(addr1.address)).to.equal(0);
     });
   });
 
-  describe("Gas estimation", function () {
-    it("Should estimate gas for transfer", async function () {
+  describe('Gas estimation', function () {
+    it('Should estimate gas for transfer', async function () {
       const { token, addr1 } = await loadFixture(deployTokenFixture);
 
-      const gasEstimate = await token.transfer.estimateGas(
-        addr1.address,
-        ethers.parseEther("100")
-      );
+      const gasEstimate = await token.transfer.estimateGas(addr1.address, ethers.parseEther('100'));
 
-      console.log("Estimated gas:", gasEstimate.toString());
+      console.log('Estimated gas:', gasEstimate.toString());
       expect(gasEstimate).to.be.lessThan(100000);
     });
   });
 
-  describe("Error handling", function () {
-    it("Should revert with custom error", async function () {
+  describe('Error handling', function () {
+    it('Should revert with custom error', async function () {
       const { token, addr1 } = await loadFixture(deployTokenFixture);
 
-      await expect(
-        token.connect(addr1).transfer(addr1.address, ethers.parseEther("1"))
-      ).to.be.revertedWith("Insufficient balance");
+      await expect(token.connect(addr1).transfer(addr1.address, ethers.parseEther('1'))).to.be.revertedWith(
+        'Insufficient balance'
+      );
     });
 
-    it("Should handle reverts with reason", async function () {
+    it('Should handle reverts with reason', async function () {
       const { token } = await loadFixture(deployTokenFixture);
 
-      await expect(
-        token.transfer(ethers.ZeroAddress, ethers.parseEther("10"))
-      ).to.be.revertedWith("Invalid address");
+      await expect(token.transfer(ethers.ZeroAddress, ethers.parseEther('10'))).to.be.revertedWith('Invalid address');
     });
   });
 });
@@ -461,45 +448,45 @@ npx hardhat test --verbose
 
 ---
 
-## 5. Deployment & Networks {#deployment}
+## 5. Deployment & Networks
 
 ### Deployment Script
 
 ```typescript
 // scripts/deploy.ts
-import { ethers } from "hardhat";
+import { ethers } from 'hardhat';
 
 async function main() {
-  console.log("Starting deployment...");
+  console.log('Starting deployment...');
 
   // Get deployer account
   const [deployer] = await ethers.getSigners();
-  console.log("Deploying with account:", deployer.address);
+  console.log('Deploying with account:', deployer.address);
 
   // Get account balance
   const balance = await ethers.provider.getBalance(deployer.address);
-  console.log("Account balance:", ethers.formatEther(balance), "ETH");
+  console.log('Account balance:', ethers.formatEther(balance), 'ETH');
 
   // Deploy Token
-  console.log("\nDeploying Token...");
-  const Token = await ethers.getContractFactory("Token");
-  const token = await Token.deploy("MyToken", "MTK", ethers.parseEther("1000000"));
+  console.log('\nDeploying Token...');
+  const Token = await ethers.getContractFactory('Token');
+  const token = await Token.deploy('MyToken', 'MTK', ethers.parseEther('1000000'));
 
   await token.waitForDeployment();
   const tokenAddress = await token.getAddress();
 
-  console.log("Token deployed to:", tokenAddress);
-  console.log("Transaction hash:", token.deploymentTransaction()?.hash);
+  console.log('Token deployed to:', tokenAddress);
+  console.log('Transaction hash:', token.deploymentTransaction()?.hash);
 
   // Verify initial state
-  console.log("\nVerifying deployment...");
+  console.log('\nVerifying deployment...');
   const name = await token.name();
   const symbol = await token.symbol();
   const totalSupply = await token.totalSupply();
 
-  console.log("Name:", name);
-  console.log("Symbol:", symbol);
-  console.log("Total Supply:", ethers.formatEther(totalSupply));
+  console.log('Name:', name);
+  console.log('Symbol:', symbol);
+  console.log('Total Supply:', ethers.formatEther(totalSupply));
 
   // Save deployment info
   const deploymentInfo = {
@@ -509,7 +496,7 @@ async function main() {
     timestamp: new Date().toISOString(),
   };
 
-  console.log("\nDeployment info:", JSON.stringify(deploymentInfo, null, 2));
+  console.log('\nDeployment info:', JSON.stringify(deploymentInfo, null, 2));
 }
 
 main()
@@ -524,12 +511,12 @@ main()
 
 ```typescript
 // hardhat.config.ts
-import { HardhatUserConfig } from "hardhat/config";
-import "@nomicfoundation/hardhat-toolbox";
-import "dotenv/config";
+import { HardhatUserConfig } from 'hardhat/config';
+import '@nomicfoundation/hardhat-toolbox';
+import 'dotenv/config';
 
 const config: HardhatUserConfig = {
-  solidity: "0.8.20",
+  solidity: '0.8.20',
   networks: {
     // Local network
     hardhat: {
@@ -539,54 +526,54 @@ const config: HardhatUserConfig = {
         interval: 0,
       },
     },
-    
+
     localhost: {
-      url: "http://127.0.0.1:8545",
+      url: 'http://127.0.0.1:8545',
     },
 
     // Ethereum Mainnet
     mainnet: {
-      url: process.env.MAINNET_RPC_URL || "",
+      url: process.env.MAINNET_RPC_URL || '',
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
       chainId: 1,
     },
 
     // Sepolia Testnet
     sepolia: {
-      url: process.env.SEPOLIA_RPC_URL || "",
+      url: process.env.SEPOLIA_RPC_URL || '',
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
       chainId: 11155111,
     },
 
     // Polygon
     polygon: {
-      url: "https://polygon-rpc.com",
+      url: 'https://polygon-rpc.com',
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
       chainId: 137,
     },
 
     // Arbitrum
     arbitrum: {
-      url: "https://arb1.arbitrum.io/rpc",
+      url: 'https://arb1.arbitrum.io/rpc',
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
       chainId: 42161,
     },
 
     // Optimism
     optimism: {
-      url: "https://mainnet.optimism.io",
+      url: 'https://mainnet.optimism.io',
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
       chainId: 10,
     },
   },
-  
+
   etherscan: {
     apiKey: {
-      mainnet: process.env.ETHERSCAN_API_KEY || "",
-      sepolia: process.env.ETHERSCAN_API_KEY || "",
-      polygon: process.env.POLYGONSCAN_API_KEY || "",
-      arbitrumOne: process.env.ARBISCAN_API_KEY || "",
-      optimisticEthereum: process.env.OPTIMISTIC_ETHERSCAN_API_KEY || "",
+      mainnet: process.env.ETHERSCAN_API_KEY || '',
+      sepolia: process.env.ETHERSCAN_API_KEY || '',
+      polygon: process.env.POLYGONSCAN_API_KEY || '',
+      arbitrumOne: process.env.ARBISCAN_API_KEY || '',
+      optimisticEthereum: process.env.OPTIMISTIC_ETHERSCAN_API_KEY || '',
     },
   },
 };
@@ -612,7 +599,7 @@ npx hardhat verify --network sepolia CONTRACT_ADDRESS "Constructor" "Arguments" 
 
 ---
 
-## 6. Hardhat Console & Tasks {#console-tasks}
+## 6. Hardhat Console & Tasks
 
 ### Hardhat Console
 
@@ -634,10 +621,10 @@ npx hardhat console --network localhost
 
 ```typescript
 // hardhat.config.ts
-import { task } from "hardhat/config";
+import { task } from 'hardhat/config';
 
 // Simple task
-task("accounts", "Prints the list of accounts", async (taskArgs, hre) => {
+task('accounts', 'Prints the list of accounts', async (taskArgs, hre) => {
   const accounts = await hre.ethers.getSigners();
   for (const account of accounts) {
     console.log(account.address);
@@ -645,27 +632,23 @@ task("accounts", "Prints the list of accounts", async (taskArgs, hre) => {
 });
 
 // Task with parameters
-task("balance", "Prints an account's balance")
-  .addParam("account", "The account's address")
+task('balance', "Prints an account's balance")
+  .addParam('account', "The account's address")
   .setAction(async (taskArgs, hre) => {
     const balance = await hre.ethers.provider.getBalance(taskArgs.account);
-    console.log(hre.ethers.formatEther(balance), "ETH");
+    console.log(hre.ethers.formatEther(balance), 'ETH');
   });
 
 // Task with optional parameters
-task("deploy-token", "Deploy Token contract")
-  .addParam("name", "Token name")
-  .addParam("symbol", "Token symbol")
-  .addOptionalParam("supply", "Initial supply", "1000000")
+task('deploy-token', 'Deploy Token contract')
+  .addParam('name', 'Token name')
+  .addParam('symbol', 'Token symbol')
+  .addOptionalParam('supply', 'Initial supply', '1000000')
   .setAction(async (taskArgs, hre) => {
-    const Token = await hre.ethers.getContractFactory("Token");
-    const token = await Token.deploy(
-      taskArgs.name,
-      taskArgs.symbol,
-      hre.ethers.parseEther(taskArgs.supply)
-    );
+    const Token = await hre.ethers.getContractFactory('Token');
+    const token = await Token.deploy(taskArgs.name, taskArgs.symbol, hre.ethers.parseEther(taskArgs.supply));
     await token.waitForDeployment();
-    console.log("Token deployed to:", await token.getAddress());
+    console.log('Token deployed to:', await token.getAddress());
   });
 ```
 
@@ -678,7 +661,7 @@ npx hardhat deploy-token --name "MyToken" --symbol "MTK" --supply "1000000"
 
 ---
 
-## 7. Debugging & Tracing {#debugging}
+## 7. Debugging & Tracing
 
 ### Stack Traces
 
@@ -700,13 +683,13 @@ import "hardhat/console.sol";
 contract Debug {
     function complexOperation(uint256 amount) public {
         console.log("Starting operation with amount:", amount);
-        
+
         uint256 result = amount * 2;
         console.log("After multiplication:", result);
-        
+
         require(result > 100, "Result too small");
         console.log("Passed require check");
-        
+
         // More logic...
     }
 }
@@ -715,10 +698,10 @@ contract Debug {
 ### Hardhat Network Helpers
 
 ```typescript
-import { mine, time, setBalance } from "@nomicfoundation/hardhat-toolbox/network-helpers";
+import { mine, time, setBalance } from '@nomicfoundation/hardhat-toolbox/network-helpers';
 
-describe("Debug helpers", function () {
-  it("Should manipulate blockchain state", async function () {
+describe('Debug helpers', function () {
+  it('Should manipulate blockchain state', async function () {
     // Mine blocks
     await mine(100);
 
@@ -729,11 +712,11 @@ describe("Debug helpers", function () {
     await time.increaseTo(1893456000);
 
     // Set account balance
-    await setBalance(addr1.address, ethers.parseEther("100"));
+    await setBalance(addr1.address, ethers.parseEther('100'));
 
     // Get latest block
     const block = await time.latestBlock();
-    console.log("Latest block:", block);
+    console.log('Latest block:', block);
   });
 });
 ```
@@ -742,13 +725,13 @@ describe("Debug helpers", function () {
 
 ```typescript
 // Get transaction receipt with logs
-const tx = await token.transfer(addr1.address, ethers.parseEther("100"));
+const tx = await token.transfer(addr1.address, ethers.parseEther('100'));
 const receipt = await tx.wait();
 
-console.log("Transaction hash:", receipt.hash);
-console.log("Block number:", receipt.blockNumber);
-console.log("Gas used:", receipt.gasUsed.toString());
-console.log("Events:", receipt.logs);
+console.log('Transaction hash:', receipt.hash);
+console.log('Block number:', receipt.blockNumber);
+console.log('Gas used:', receipt.gasUsed.toString());
+console.log('Events:', receipt.logs);
 
 // Decode events
 for (const log of receipt.logs) {
@@ -756,27 +739,27 @@ for (const log of receipt.logs) {
     topics: log.topics,
     data: log.data,
   });
-  console.log("Event:", parsedLog?.name);
-  console.log("Args:", parsedLog?.args);
+  console.log('Event:', parsedLog?.name);
+  console.log('Args:', parsedLog?.args);
 }
 ```
 
 ---
 
-## 8. Essential Plugins {#plugins}
+## 8. Essential Plugins
 
 ### Gas Reporter
 
 ```typescript
 // hardhat.config.ts
-import "hardhat-gas-reporter";
+import 'hardhat-gas-reporter';
 
 const config: HardhatUserConfig = {
   gasReporter: {
-    enabled: process.env.REPORT_GAS === "true",
-    currency: "USD",
+    enabled: process.env.REPORT_GAS === 'true',
+    currency: 'USD',
     coinmarketcap: process.env.COINMARKETCAP_API_KEY,
-    outputFile: "gas-report.txt",
+    outputFile: 'gas-report.txt',
     noColors: true,
   },
 };
@@ -794,7 +777,7 @@ npm install --save-dev hardhat-contract-sizer
 
 ```typescript
 // hardhat.config.ts
-import "hardhat-contract-sizer";
+import 'hardhat-contract-sizer';
 
 const config: HardhatUserConfig = {
   contractSizer: {
@@ -831,11 +814,11 @@ npm install --save-dev hardhat-abi-exporter
 
 ```typescript
 // hardhat.config.ts
-import "hardhat-abi-exporter";
+import 'hardhat-abi-exporter';
 
 const config: HardhatUserConfig = {
   abiExporter: {
-    path: "./abi",
+    path: './abi',
     clear: true,
     flat: true,
     spacing: 2,
@@ -845,7 +828,7 @@ const config: HardhatUserConfig = {
 
 ---
 
-## 9. Mainnet Forking {#forking}
+## 9. Mainnet Forking
 
 ### Basic Forking
 
@@ -855,7 +838,7 @@ const config: HardhatUserConfig = {
   networks: {
     hardhat: {
       forking: {
-        url: process.env.MAINNET_RPC_URL || "",
+        url: process.env.MAINNET_RPC_URL || '',
         blockNumber: 18500000, // Optional: pin to specific block
       },
     },
@@ -867,52 +850,43 @@ const config: HardhatUserConfig = {
 
 ```typescript
 // test/Fork.test.ts
-import { ethers } from "hardhat";
+import { ethers } from 'hardhat';
 
-describe("Mainnet Fork Tests", function () {
-  it("Should interact with live Uniswap", async function () {
+describe('Mainnet Fork Tests', function () {
+  it('Should interact with live Uniswap', async function () {
     // Uniswap V2 Router address
-    const UNISWAP_ROUTER = "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D";
-    
+    const UNISWAP_ROUTER = '0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D';
+
     // Get router contract
-    const router = await ethers.getContractAt(
-      "IUniswapV2Router02",
-      UNISWAP_ROUTER
-    );
+    const router = await ethers.getContractAt('IUniswapV2Router02', UNISWAP_ROUTER);
 
     // Interact with live contract
     const factory = await router.factory();
-    console.log("Uniswap factory:", factory);
+    console.log('Uniswap factory:', factory);
   });
 
-  it("Should impersonate whale account", async function () {
+  it('Should impersonate whale account', async function () {
     // Whale address with large USDC balance
-    const WHALE = "0x47ac0Fb4F2D84898e4D9E7b4DaB3C24507a6D503";
+    const WHALE = '0x47ac0Fb4F2D84898e4D9E7b4DaB3C24507a6D503';
 
     // Impersonate account
-    await ethers.provider.send("hardhat_impersonateAccount", [WHALE]);
+    await ethers.provider.send('hardhat_impersonateAccount', [WHALE]);
     const whale = await ethers.getSigner(WHALE);
 
     // Fund whale with ETH for gas
-    await ethers.provider.send("hardhat_setBalance", [
+    await ethers.provider.send('hardhat_setBalance', [
       WHALE,
-      "0x56BC75E2D63100000", // 100 ETH
+      '0x56BC75E2D63100000', // 100 ETH
     ]);
 
     // Use whale's tokens
-    const USDC = await ethers.getContractAt(
-      "IERC20",
-      "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
-    );
+    const USDC = await ethers.getContractAt('IERC20', '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48');
 
     const balance = await USDC.balanceOf(WHALE);
-    console.log("Whale USDC balance:", ethers.formatUnits(balance, 6));
+    console.log('Whale USDC balance:', ethers.formatUnits(balance, 6));
 
     // Transfer tokens
-    await USDC.connect(whale).transfer(
-      "0x1234567890123456789012345678901234567890",
-      ethers.parseUnits("1000", 6)
-    );
+    await USDC.connect(whale).transfer('0x1234567890123456789012345678901234567890', ethers.parseUnits('1000', 6));
   });
 });
 ```
@@ -921,24 +895,28 @@ describe("Mainnet Fork Tests", function () {
 
 ```typescript
 // Reset to latest block
-await ethers.provider.send("hardhat_reset", [{
-  forking: {
-    url: process.env.MAINNET_RPC_URL,
+await ethers.provider.send('hardhat_reset', [
+  {
+    forking: {
+      url: process.env.MAINNET_RPC_URL,
+    },
   },
-}]);
+]);
 
 // Reset to specific block
-await ethers.provider.send("hardhat_reset", [{
-  forking: {
-    url: process.env.MAINNET_RPC_URL,
-    blockNumber: 18500000,
+await ethers.provider.send('hardhat_reset', [
+  {
+    forking: {
+      url: process.env.MAINNET_RPC_URL,
+      blockNumber: 18500000,
+    },
   },
-}]);
+]);
 ```
 
 ---
 
-## 10. Advanced Configuration {#advanced-config}
+## 10. Advanced Configuration
 
 ### Multiple Solidity Versions
 
@@ -947,7 +925,7 @@ const config: HardhatUserConfig = {
   solidity: {
     compilers: [
       {
-        version: "0.8.20",
+        version: '0.8.20',
         settings: {
           optimizer: {
             enabled: true,
@@ -956,7 +934,7 @@ const config: HardhatUserConfig = {
         },
       },
       {
-        version: "0.7.6",
+        version: '0.7.6',
         settings: {
           optimizer: {
             enabled: true,
@@ -974,11 +952,11 @@ const config: HardhatUserConfig = {
 ```typescript
 const config: HardhatUserConfig = {
   paths: {
-    sources: "./contracts",
-    tests: "./test",
-    cache: "./cache",
-    artifacts: "./artifacts",
-    root: "./",
+    sources: './contracts',
+    tests: './test',
+    cache: './cache',
+    artifacts: './artifacts',
+    root: './',
   },
 };
 ```
@@ -988,8 +966,8 @@ const config: HardhatUserConfig = {
 ```typescript
 const config: HardhatUserConfig = {
   typechain: {
-    outDir: "typechain-types",
-    target: "ethers-v6",
+    outDir: 'typechain-types',
+    target: 'ethers-v6',
   },
 };
 ```
@@ -1008,23 +986,23 @@ const config: HardhatUserConfig = {
 
 ---
 
-## 11. Complete Project Example {#complete-example}
+## 11. Complete Project Example
 
 ### Full Hardhat Configuration
 
 ```typescript
 // hardhat.config.ts
-import { HardhatUserConfig } from "hardhat/config";
-import "@nomicfoundation/hardhat-toolbox";
-import "@typechain/hardhat";
-import "hardhat-gas-reporter";
-import "solidity-coverage";
-import "hardhat-contract-sizer";
-import "dotenv/config";
+import { HardhatUserConfig } from 'hardhat/config';
+import '@nomicfoundation/hardhat-toolbox';
+import '@typechain/hardhat';
+import 'hardhat-gas-reporter';
+import 'solidity-coverage';
+import 'hardhat-contract-sizer';
+import 'dotenv/config';
 
 const config: HardhatUserConfig = {
   solidity: {
-    version: "0.8.20",
+    version: '0.8.20',
     settings: {
       optimizer: {
         enabled: true,
@@ -1037,31 +1015,34 @@ const config: HardhatUserConfig = {
   networks: {
     hardhat: {
       chainId: 31337,
-      forking: process.env.FORK_MAINNET === "true" ? {
-        url: process.env.MAINNET_RPC_URL || "",
-        blockNumber: 18500000,
-      } : undefined,
+      forking:
+        process.env.FORK_MAINNET === 'true'
+          ? {
+              url: process.env.MAINNET_RPC_URL || '',
+              blockNumber: 18500000,
+            }
+          : undefined,
     },
     localhost: {
-      url: "http://127.0.0.1:8545",
+      url: 'http://127.0.0.1:8545',
     },
     sepolia: {
-      url: process.env.SEPOLIA_RPC_URL || "",
+      url: process.env.SEPOLIA_RPC_URL || '',
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
       chainId: 11155111,
     },
     mainnet: {
-      url: process.env.MAINNET_RPC_URL || "",
+      url: process.env.MAINNET_RPC_URL || '',
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
       chainId: 1,
     },
   },
 
   gasReporter: {
-    enabled: process.env.REPORT_GAS === "true",
-    currency: "USD",
+    enabled: process.env.REPORT_GAS === 'true',
+    currency: 'USD',
     coinmarketcap: process.env.COINMARKETCAP_API_KEY,
-    outputFile: "gas-report.txt",
+    outputFile: 'gas-report.txt',
     noColors: true,
   },
 
@@ -1077,15 +1058,15 @@ const config: HardhatUserConfig = {
   },
 
   typechain: {
-    outDir: "typechain-types",
-    target: "ethers-v6",
+    outDir: 'typechain-types',
+    target: 'ethers-v6',
   },
 
   paths: {
-    sources: "./contracts",
-    tests: "./test",
-    cache: "./cache",
-    artifacts: "./artifacts",
+    sources: './contracts',
+    tests: './test',
+    cache: './cache',
+    artifacts: './artifacts',
   },
 
   mocha: {

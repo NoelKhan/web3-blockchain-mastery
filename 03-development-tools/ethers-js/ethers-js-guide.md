@@ -2,20 +2,20 @@
 
 ## Table of Contents
 
-1. [Introduction to Ethers.js](#introduction)
-2. [Setup & Installation](#setup)
-3. [Providers & Signers](#providers-signers)
-4. [Wallet Integration](#wallet-integration)
-5. [Contract Interaction](#contract-interaction)
-6. [Transaction Management](#transactions)
-7. [Event Listening](#events)
-8. [React Integration](#react-integration)
-9. [State Management](#state-management)
-10. [Complete DApp Example](#complete-example)
+1. [Introduction to Ethers.js](#1-introduction-to-ethersjs)
+2. [Setup & Installation](#2-setup--installation)
+3. [Providers & Signers](#3-providers--signers)
+4. [Wallet Integration](#4-wallet-integration)
+5. [Contract Interaction](#5-contract-interaction)
+6. [Transaction Management](#6-transaction-management)
+7. [Event Listening](#7-event-listening)
+8. [React Integration](#8-react-integration)
+9. [State Management](#9-state-management)
+10. [Complete DApp Example](#10-complete-dapp-example)
 
 ---
 
-## 1. Introduction to Ethers.js {#introduction}
+## 1. Introduction to Ethers.js
 
 Ethers.js is a complete, lightweight library for interacting with Ethereum and other EVM-compatible blockchains. It provides a simple, intuitive API for wallet management, contract interaction, and blockchain queries.
 
@@ -31,18 +31,18 @@ Ethers.js is a complete, lightweight library for interacting with Ethereum and o
 
 ### Ethers.js vs Web3.js
 
-| Feature | Ethers.js | Web3.js |
-|---------|-----------|---------|
-| Bundle Size | ~100KB | ~300KB |
-| TypeScript | Excellent | Good |
-| Documentation | Excellent | Good |
-| API Design | Intuitive | Complex |
-| Provider Support | Unified | Mixed |
-| Maintenance | Active | Active |
+| Feature          | Ethers.js | Web3.js |
+| ---------------- | --------- | ------- |
+| Bundle Size      | ~100KB    | ~300KB  |
+| TypeScript       | Excellent | Good    |
+| Documentation    | Excellent | Good    |
+| API Design       | Intuitive | Complex |
+| Provider Support | Unified   | Mixed   |
+| Maintenance      | Active    | Active  |
 
 ---
 
-## 2. Setup & Installation {#setup}
+## 2. Setup & Installation
 
 ### Installation
 
@@ -71,12 +71,7 @@ import { ethers } from 'ethers';
 const { ethers } = require('ethers');
 
 // Specific imports
-import { 
-  BrowserProvider, 
-  Contract, 
-  parseEther, 
-  formatEther 
-} from 'ethers';
+import { BrowserProvider, Contract, parseEther, formatEther } from 'ethers';
 ```
 
 ### Version Check
@@ -88,7 +83,7 @@ console.log('Ethers.js version:', ethers.version);
 
 ---
 
-## 3. Providers & Signers {#providers-signers}
+## 3. Providers & Signers
 
 ### Providers
 
@@ -99,20 +94,13 @@ Providers are read-only connections to the blockchain.
 const provider = new ethers.BrowserProvider(window.ethereum);
 
 // JSON-RPC provider (Infura, Alchemy)
-const infuraProvider = new ethers.JsonRpcProvider(
-  'https://mainnet.infura.io/v3/YOUR_INFURA_KEY'
-);
+const infuraProvider = new ethers.JsonRpcProvider('https://mainnet.infura.io/v3/YOUR_INFURA_KEY');
 
 // WebSocket provider (real-time events)
-const wsProvider = new ethers.WebSocketProvider(
-  'wss://mainnet.infura.io/ws/v3/YOUR_INFURA_KEY'
-);
+const wsProvider = new ethers.WebSocketProvider('wss://mainnet.infura.io/ws/v3/YOUR_INFURA_KEY');
 
 // Alchemy provider
-const alchemyProvider = new ethers.AlchemyProvider(
-  'mainnet',
-  'YOUR_ALCHEMY_KEY'
-);
+const alchemyProvider = new ethers.AlchemyProvider('mainnet', 'YOUR_ALCHEMY_KEY');
 
 // Fallback provider (multiple providers)
 const fallbackProvider = new ethers.FallbackProvider([
@@ -216,7 +204,7 @@ console.log('Signed tx:', signedTx);
 
 ---
 
-## 4. Wallet Integration {#wallet-integration}
+## 4. Wallet Integration
 
 ### MetaMask Connection
 
@@ -239,7 +227,7 @@ async function connectMetaMask() {
 
     // Create provider
     const provider = new ethers.BrowserProvider(window.ethereum);
-    
+
     // Get signer
     const signer = await provider.getSigner();
     const address = await signer.getAddress();
@@ -341,7 +329,7 @@ async function connectWalletConnect() {
 
 ---
 
-## 5. Contract Interaction {#contract-interaction}
+## 5. Contract Interaction
 
 ### Contract ABI
 
@@ -403,15 +391,15 @@ async function approveTokens(spender: string, amount: string) {
   try {
     const decimals = await contractWithSigner.decimals();
     const amountToApprove = ethers.parseUnits(amount, decimals);
-    
+
     const tx = await contractWithSigner.approve(spender, amountToApprove);
     console.log('Transaction hash:', tx.hash);
-    
+
     // Wait for confirmation
     const receipt = await tx.wait();
     console.log('Transaction confirmed in block:', receipt.blockNumber);
     console.log('Gas used:', receipt.gasUsed.toString());
-    
+
     return receipt;
   } catch (error) {
     console.error('Approval failed:', error);
@@ -424,22 +412,22 @@ async function transferTokens(to: string, amount: string) {
   try {
     const decimals = await contractWithSigner.decimals();
     const amountToTransfer = ethers.parseUnits(amount, decimals);
-    
+
     // Estimate gas
     const gasEstimate = await contractWithSigner.transfer.estimateGas(to, amountToTransfer);
     console.log('Estimated gas:', gasEstimate.toString());
-    
+
     // Send transaction with gas limit
     const tx = await contractWithSigner.transfer(to, amountToTransfer, {
-      gasLimit: gasEstimate * 120n / 100n, // Add 20% buffer
+      gasLimit: (gasEstimate * 120n) / 100n, // Add 20% buffer
     });
-    
+
     console.log('Transaction sent:', tx.hash);
-    
+
     // Wait for confirmation
     const receipt = await tx.wait();
     console.log('Transfer confirmed:', receipt.hash);
-    
+
     return receipt;
   } catch (error) {
     console.error('Transfer failed:', error);
@@ -451,7 +439,7 @@ async function transferTokens(to: string, amount: string) {
 async function transferFrom(from: string, to: string, amount: string) {
   const decimals = await contractWithSigner.decimals();
   const amountToTransfer = ethers.parseUnits(amount, decimals);
-  
+
   const tx = await contractWithSigner.transferFrom(from, to, amountToTransfer);
   const receipt = await tx.wait();
   return receipt;
@@ -472,21 +460,21 @@ const ContractFactory = new ethers.ContractFactory(abi, bytecode, signer);
 async function deployContract(name: string, symbol: string, initialSupply: string) {
   try {
     console.log('Deploying contract...');
-    
+
     const contract = await ContractFactory.deploy(
       name,
       symbol,
       ethers.parseEther(initialSupply)
     );
-    
+
     console.log('Deployment transaction:', contract.deploymentTransaction()?.hash);
-    
+
     // Wait for deployment
     await contract.waitForDeployment();
-    
+
     const address = await contract.getAddress();
     console.log('Contract deployed to:', address);
-    
+
     return contract;
   } catch (error) {
     console.error('Deployment failed:', error);
@@ -497,7 +485,7 @@ async function deployContract(name: string, symbol: string, initialSupply: strin
 
 ---
 
-## 6. Transaction Management {#transactions}
+## 6. Transaction Management
 
 ### Send ETH
 
@@ -508,12 +496,12 @@ async function sendEther(to: string, amount: string) {
       to: to,
       value: ethers.parseEther(amount),
     });
-    
+
     console.log('Transaction hash:', tx.hash);
-    
+
     const receipt = await tx.wait();
     console.log('Transaction confirmed');
-    
+
     return receipt;
   } catch (error) {
     console.error('Transaction failed:', error);
@@ -528,28 +516,28 @@ async function sendEther(to: string, amount: string) {
 async function sendTransactionWithOptions() {
   // Get current gas price
   const feeData = await provider.getFeeData();
-  
+
   const tx = await signer.sendTransaction({
     to: '0x...',
     value: ethers.parseEther('0.1'),
-    
+
     // EIP-1559 (London fork)
     maxFeePerGas: feeData.maxFeePerGas,
     maxPriorityFeePerGas: feeData.maxPriorityFeePerGas,
-    
+
     // Gas limit
     gasLimit: 21000,
-    
+
     // Nonce (optional, auto-calculated if not provided)
     nonce: await signer.getNonce(),
-    
+
     // Chain ID (optional)
     chainId: (await provider.getNetwork()).chainId,
-    
+
     // Custom data
     data: '0x',
   });
-  
+
   return await tx.wait();
 }
 ```
@@ -559,28 +547,28 @@ async function sendTransactionWithOptions() {
 ```typescript
 async function monitorTransaction(txHash: string) {
   console.log('Monitoring transaction:', txHash);
-  
+
   // Get transaction
   const tx = await provider.getTransaction(txHash);
   if (!tx) {
     console.log('Transaction not found');
     return;
   }
-  
+
   console.log('From:', tx.from);
   console.log('To:', tx.to);
   console.log('Value:', ethers.formatEther(tx.value), 'ETH');
   console.log('Gas limit:', tx.gasLimit.toString());
   console.log('Gas price:', ethers.formatUnits(tx.gasPrice || 0n, 'gwei'), 'gwei');
-  
+
   // Wait for confirmations
   const confirmations = 3;
   const receipt = await tx.wait(confirmations);
-  
+
   console.log('Confirmed in block:', receipt?.blockNumber);
   console.log('Gas used:', receipt?.gasUsed.toString());
   console.log('Status:', receipt?.status === 1 ? 'Success' : 'Failed');
-  
+
   return receipt;
 }
 ```
@@ -590,28 +578,28 @@ async function monitorTransaction(txHash: string) {
 ```typescript
 async function batchTransfers(recipients: string[], amounts: string[]) {
   const transactions = [];
-  
+
   for (let i = 0; i < recipients.length; i++) {
     const tx = await signer.sendTransaction({
       to: recipients[i],
       value: ethers.parseEther(amounts[i]),
-      nonce: await signer.getNonce() + i, // Increment nonce
+      nonce: (await signer.getNonce()) + i, // Increment nonce
     });
     transactions.push(tx);
     console.log(`Transaction ${i + 1} sent:`, tx.hash);
   }
-  
+
   // Wait for all transactions
-  const receipts = await Promise.all(transactions.map(tx => tx.wait()));
+  const receipts = await Promise.all(transactions.map((tx) => tx.wait()));
   console.log('All transactions confirmed');
-  
+
   return receipts;
 }
 ```
 
 ---
 
-## 7. Event Listening {#events}
+## 7. Event Listening
 
 ### Listen to Contract Events
 
@@ -649,12 +637,12 @@ async function getHistoricalEvents() {
   // Get Transfer events from last 1000 blocks
   const currentBlock = await provider.getBlockNumber();
   const fromBlock = currentBlock - 1000;
-  
+
   const filter = contract.filters.Transfer();
   const events = await contract.queryFilter(filter, fromBlock, currentBlock);
-  
+
   console.log(`Found ${events.length} Transfer events`);
-  
+
   for (const event of events) {
     console.log('Block:', event.blockNumber);
     console.log('From:', event.args[0]);
@@ -662,7 +650,7 @@ async function getHistoricalEvents() {
     console.log('Value:', ethers.formatEther(event.args[2]));
     console.log('---');
   }
-  
+
   return events;
 }
 
@@ -670,8 +658,8 @@ async function getHistoricalEvents() {
 async function getTransfersToAddress(address: string) {
   const filter = contract.filters.Transfer(null, address);
   const events = await contract.queryFilter(filter, -10000); // Last 10000 blocks
-  
-  return events.map(event => ({
+
+  return events.map((event) => ({
     from: event.args[0],
     to: event.args[1],
     value: ethers.formatEther(event.args[2]),
@@ -685,9 +673,7 @@ async function getTransfersToAddress(address: string) {
 
 ```typescript
 // Create WebSocket provider for real-time events
-const wsProvider = new ethers.WebSocketProvider(
-  'wss://mainnet.infura.io/ws/v3/YOUR_INFURA_KEY'
-);
+const wsProvider = new ethers.WebSocketProvider('wss://mainnet.infura.io/ws/v3/YOUR_INFURA_KEY');
 
 const wsContract = new ethers.Contract(tokenAddress, ERC20_ABI, wsProvider);
 
@@ -720,7 +706,7 @@ function cleanup() {
 
 ---
 
-## 8. React Integration {#react-integration}
+## 8. React Integration
 
 ### Custom Hook for Web3
 
@@ -770,7 +756,7 @@ export function useWeb3() {
         error: null,
       });
     } catch (error: any) {
-      setState(prev => ({
+      setState((prev) => ({
         ...prev,
         error: error.message,
       }));
@@ -827,11 +813,7 @@ const ERC20_ABI = [
   'function symbol() view returns (string)',
 ];
 
-export function useTokenBalance(
-  tokenAddress: string | null,
-  userAddress: string | null,
-  provider: Provider | null
-) {
+export function useTokenBalance(tokenAddress: string | null, userAddress: string | null, provider: Provider | null) {
   const [balance, setBalance] = useState<string>('0');
   const [symbol, setSymbol] = useState<string>('');
   const [loading, setLoading] = useState(false);
@@ -843,7 +825,7 @@ export function useTokenBalance(
       setLoading(true);
       try {
         const contract = new Contract(tokenAddress, ERC20_ABI, provider);
-        
+
         const [balanceWei, decimals, tokenSymbol] = await Promise.all([
           contract.balanceOf(userAddress),
           contract.decimals(),
@@ -899,7 +881,7 @@ export function WalletConnect() {
           </button>
         </div>
       )}
-      
+
       {error && <p className="error">{error}</p>}
     </div>
   );
@@ -942,7 +924,7 @@ export function TokenTransfer({ tokenAddress }: { tokenAddress: string }) {
 
       await tx.wait();
       alert('Transfer successful!');
-      
+
       setRecipient('');
       setAmount('');
     } catch (error: any) {
@@ -955,7 +937,7 @@ export function TokenTransfer({ tokenAddress }: { tokenAddress: string }) {
   return (
     <form onSubmit={handleTransfer} className="transfer-form">
       <h3>Transfer Tokens</h3>
-      
+
       <input
         type="text"
         placeholder="Recipient address"
@@ -963,7 +945,7 @@ export function TokenTransfer({ tokenAddress }: { tokenAddress: string }) {
         onChange={(e) => setRecipient(e.target.value)}
         required
       />
-      
+
       <input
         type="number"
         placeholder="Amount"
@@ -972,11 +954,11 @@ export function TokenTransfer({ tokenAddress }: { tokenAddress: string }) {
         step="0.000001"
         required
       />
-      
+
       <button type="submit" disabled={loading || !signer}>
         {loading ? 'Transferring...' : 'Transfer'}
       </button>
-      
+
       {txHash && (
         <p>
           Transaction: <a href={`https://etherscan.io/tx/${txHash}`} target="_blank" rel="noopener noreferrer">
@@ -991,7 +973,7 @@ export function TokenTransfer({ tokenAddress }: { tokenAddress: string }) {
 
 ---
 
-## 9. State Management {#state-management}
+## 9. State Management
 
 ### Context Provider
 
@@ -1094,7 +1076,7 @@ export function useWeb3Context() {
 
 ---
 
-## 10. Complete DApp Example {#complete-example}
+## 10. Complete DApp Example
 
 ### Simple Token Swap DApp
 
@@ -1205,7 +1187,7 @@ export function TokenSwap() {
   return (
     <div className="token-swap">
       <h2>Swap ETH for DAI</h2>
-      
+
       <div className="swap-input">
         <label>You pay</label>
         <input

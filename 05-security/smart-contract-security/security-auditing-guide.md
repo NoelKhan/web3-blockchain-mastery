@@ -14,7 +14,7 @@
 - [Gas Optimization Risks](#gas-optimization-risks)
 - [Static Analysis Tools](#static-analysis-tools)
 - [Symbolic Execution](#symbolic-execution)
-- [Fuzzing](#fuzzing)
+- [Fuzzing](#echidna-fuzzing)
 - [Formal Verification](#formal-verification)
 - [Audit Methodology](#audit-methodology)
 - [Security Checklist](#security-checklist)
@@ -34,6 +34,7 @@ Smart contracts are:
 - **Permanent**: Vulnerabilities persist forever
 
 **Major Hacks:**
+
 - The DAO (2016): $60M stolen via reentrancy
 - Parity Wallet (2017): $150M frozen via delegate call
 - Ronin Bridge (2022): $625M stolen via key compromise
@@ -106,11 +107,11 @@ contract VulnerableBank {
     // ❌ Vulnerable to reentrancy
     function withdraw(uint256 amount) external {
         require(balances[msg.sender] >= amount, "Insufficient balance");
-        
+
         // ❌ External call before state update
         (bool success, ) = msg.sender.call{value: amount}("");
         require(success, "Transfer failed");
-        
+
         // ❌ State updated after external call
         balances[msg.sender] -= amount;
     }
@@ -158,10 +159,10 @@ contract SecureBank {
     function withdraw(uint256 amount) external {
         // 1. Checks
         require(balances[msg.sender] >= amount, "Insufficient balance");
-        
+
         // 2. Effects (state changes first)
         balances[msg.sender] -= amount;
-        
+
         // 3. Interactions (external calls last)
         (bool success, ) = msg.sender.call{value: amount}("");
         require(success, "Transfer failed");
@@ -188,9 +189,9 @@ contract SecureBankWithGuard is ReentrancyGuard {
     // ✅ nonReentrant modifier prevents reentrancy
     function withdraw(uint256 amount) external nonReentrant {
         require(balances[msg.sender] >= amount, "Insufficient balance");
-        
+
         balances[msg.sender] -= amount;
-        
+
         (bool success, ) = msg.sender.call{value: amount}("");
         require(success, "Transfer failed");
     }
@@ -208,17 +209,17 @@ contract VulnerableDAO {
     function withdrawReward() external {
         uint256 reward = rewards[msg.sender];
         require(reward > 0, "No reward");
-        
+
         // ❌ State not cleared before external call
         (bool success, ) = msg.sender.call{value: reward}("");
         require(success);
-        
+
         rewards[msg.sender] = 0;
     }
 
     function transferShares(address to, uint256 amount) external {
         require(shares[msg.sender] >= amount);
-        
+
         // ❌ Can be exploited during reentrancy
         shares[msg.sender] -= amount;
         shares[to] += amount;
@@ -233,9 +234,9 @@ contract SecureDAO is ReentrancyGuard {
     function withdrawReward() external nonReentrant {
         uint256 reward = rewards[msg.sender];
         require(reward > 0, "No reward");
-        
+
         rewards[msg.sender] = 0; // State cleared first
-        
+
         (bool success, ) = msg.sender.call{value: reward}("");
         require(success);
     }
@@ -264,7 +265,7 @@ contract VulnerableToken {
     function transfer(address to, uint256 amount) external {
         // ❌ Can underflow: 0 - 1 = 2^256 - 1
         balances[msg.sender] -= amount;
-        
+
         // ❌ Can overflow: 2^256 - 1 + 1 = 0
         balances[to] += amount;
     }
@@ -281,7 +282,7 @@ import "@openzeppelin/contracts/math/SafeMath.sol";
 
 contract SecureToken {
     using SafeMath for uint256;
-    
+
     mapping(address => uint256) public balances;
 
     function transfer(address to, uint256 amount) external {
@@ -311,7 +312,7 @@ contract ModernToken {
     // Use unchecked only when safe
     function safeIncrement() external {
         uint256 counter = 0;
-        
+
         unchecked {
             // ✅ Safe: counter < 10, no overflow possible
             for (uint256 i = 0; i < 10; i++) {
@@ -339,10 +340,10 @@ contract SecureCasting {
         require(value <= type(uint8).max, "Value too large");
         return uint8(value);
     }
-    
+
     // Or use OpenZeppelin SafeCast
     using SafeCast for uint256;
-    
+
     function safeCastLib(uint256 value) external pure returns (uint8) {
         return value.toUint8(); // Reverts if > 255
     }
@@ -451,8 +452,8 @@ contract VulnerableProxy {
     address public owner;
 
     // ❌ Anyone can call arbitrary code
-    function delegateCallAnything(address target, bytes memory data) 
-        external 
+    function delegateCallAnything(address target, bytes memory data)
+        external
     {
         (bool success, ) = target.delegatecall(data);
         require(success);
@@ -489,12 +490,12 @@ contract SecureProxy {
     fallback() external payable {
         address impl = implementation;
         require(impl != address(0));
-        
+
         assembly {
             calldatacopy(0, 0, calldatasize())
             let result := delegatecall(gas(), impl, 0, calldatasize(), 0, 0)
             returndatacopy(0, 0, returndatasize())
-            
+
             switch result
             case 0 { revert(0, returndatasize()) }
             default { return(0, returndatasize()) }
@@ -518,12 +519,12 @@ contract VulnerableAuction {
     // ❌ Bidders can see pending bids in mempool
     function bid() external payable {
         require(msg.value > highestBid, "Bid too low");
-        
+
         // Refund previous bidder
         if (highestBidder != address(0)) {
             payable(highestBidder).transfer(highestBid);
         }
-        
+
         highestBidder = msg.sender;
         highestBid = msg.value;
     }
@@ -547,7 +548,7 @@ contract SecureAuction {
     mapping(address => Bid) public bids;
     address public highestBidder;
     uint256 public highestBid;
-    
+
     uint256 public commitDeadline;
     uint256 public revealDeadline;
 
@@ -560,7 +561,7 @@ contract SecureAuction {
     function commit(bytes32 commitment) external payable {
         require(block.timestamp < commitDeadline, "Commit phase ended");
         require(bids[msg.sender].commitment == bytes32(0), "Already committed");
-        
+
         bids[msg.sender] = Bid({
             commitment: commitment,
             deposit: msg.value,
@@ -572,22 +573,22 @@ contract SecureAuction {
     function reveal(uint256 amount, bytes32 salt) external {
         require(block.timestamp >= commitDeadline, "Commit phase not ended");
         require(block.timestamp < revealDeadline, "Reveal phase ended");
-        
+
         Bid storage bid = bids[msg.sender];
         require(!bid.revealed, "Already revealed");
-        
+
         // Verify commitment
         bytes32 commitment = keccak256(abi.encodePacked(amount, salt));
         require(commitment == bid.commitment, "Invalid reveal");
-        
+
         bid.revealed = true;
-        
+
         // Update highest bid
         if (amount > highestBid && bid.deposit >= amount) {
             highestBid = amount;
             highestBidder = msg.sender;
         }
-        
+
         // Refund excess deposit
         if (bid.deposit > amount) {
             payable(msg.sender).transfer(bid.deposit - amount);
@@ -598,7 +599,7 @@ contract SecureAuction {
     function finalize() external {
         require(block.timestamp >= revealDeadline, "Reveal phase not ended");
         require(highestBidder != address(0), "No valid bids");
-        
+
         // Transfer funds to seller, refund losing bidders, etc.
     }
 }
@@ -614,29 +615,22 @@ import { ethers } from 'ethers';
 const provider = new ethers.JsonRpcProvider('https://mainnet.infura.io/v3/...');
 const authSigner = new ethers.Wallet('0x...', provider);
 
-const flashbotsProvider = await FlashbotsBundleProvider.create(
-    provider,
-    authSigner,
-    'https://relay.flashbots.net'
-);
+const flashbotsProvider = await FlashbotsBundleProvider.create(provider, authSigner, 'https://relay.flashbots.net');
 
 // Send bundle (not visible in public mempool)
 const signedBundle = await flashbotsProvider.signBundle([
-    {
-        signer: wallet,
-        transaction: {
-            to: contractAddress,
-            data: bidData,
-            value: bidAmount,
-            gasLimit: 100000
-        }
-    }
+  {
+    signer: wallet,
+    transaction: {
+      to: contractAddress,
+      data: bidData,
+      value: bidAmount,
+      gasLimit: 100000,
+    },
+  },
 ]);
 
-const bundleReceipt = await flashbotsProvider.sendRawBundle(
-    signedBundle,
-    targetBlockNumber
-);
+const bundleReceipt = await flashbotsProvider.sendRawBundle(signedBundle, targetBlockNumber);
 ```
 
 ---
@@ -659,7 +653,7 @@ contract VulnerableDEX {
     function swap(uint256 amountIn) external {
         uint256 price = getPrice(); // ❌ Manipulated price
         uint256 amountOut = (amountIn * price) / 1e18;
-        
+
         // Attacker profits from manipulated price
         // ...
     }
@@ -677,14 +671,14 @@ import "@uniswap/v2-core/contracts/interfaces/IUniswapV2Pair.sol";
 
 contract TWAPOracle {
     IUniswapV2Pair public immutable pair;
-    
+
     uint256 public price0CumulativeLast;
     uint256 public price1CumulativeLast;
     uint32 public blockTimestampLast;
-    
+
     uint256 public price0Average;
     uint256 public price1Average;
-    
+
     uint256 public constant PERIOD = 1 hours;
 
     constructor(address _pair) {
@@ -698,25 +692,25 @@ contract TWAPOracle {
     function update() external {
         (uint256 price0Cumulative, uint256 price1Cumulative, uint32 blockTimestamp) =
             currentCumulativePrices();
-        
+
         uint32 timeElapsed = blockTimestamp - blockTimestampLast;
-        
+
         require(timeElapsed >= PERIOD, "Period not elapsed");
-        
+
         // Calculate average price
         price0Average = (price0Cumulative - price0CumulativeLast) / timeElapsed;
         price1Average = (price1Cumulative - price1CumulativeLast) / timeElapsed;
-        
+
         price0CumulativeLast = price0Cumulative;
         price1CumulativeLast = price1Cumulative;
         blockTimestampLast = blockTimestamp;
     }
 
     // ✅ Use TWAP (resistant to manipulation)
-    function consult(address token, uint256 amountIn) 
-        external 
-        view 
-        returns (uint256 amountOut) 
+    function consult(address token, uint256 amountIn)
+        external
+        view
+        returns (uint256 amountOut)
     {
         if (token == pair.token0()) {
             amountOut = (amountIn * price0Average) / (2**112);
@@ -726,23 +720,23 @@ contract TWAPOracle {
         }
     }
 
-    function currentCumulativePrices() 
-        public 
-        view 
+    function currentCumulativePrices()
+        public
+        view
         returns (
             uint256 price0Cumulative,
             uint256 price1Cumulative,
             uint32 blockTimestamp
-        ) 
+        )
     {
         blockTimestamp = uint32(block.timestamp);
         price0Cumulative = pair.price0CumulativeLast();
         price1Cumulative = pair.price1CumulativeLast();
-        
+
         // If time has elapsed, add current price
-        (uint112 reserve0, uint112 reserve1, uint32 blockTimestampPair) = 
+        (uint112 reserve0, uint112 reserve1, uint32 blockTimestampPair) =
             pair.getReserves();
-        
+
         if (blockTimestampPair != blockTimestamp) {
             uint32 timeElapsed = blockTimestamp - blockTimestampPair;
             price0Cumulative += uint256((reserve1 * 2**112) / reserve0) * timeElapsed;
@@ -777,34 +771,34 @@ contract ChainlinkPriceConsumer {
             uint256 updatedAt,
             /* uint80 answeredInRound */
         ) = priceFeed.latestRoundData();
-        
+
         // ✅ Check price is fresh
         require(updatedAt > block.timestamp - 1 hours, "Stale price");
         require(price > 0, "Invalid price");
-        
+
         return price;
     }
 
     // ✅ Use multiple oracles for redundancy
-    function getAveragePrice(address[] memory feeds) 
-        public 
-        view 
-        returns (int256) 
+    function getAveragePrice(address[] memory feeds)
+        public
+        view
+        returns (int256)
     {
         require(feeds.length >= 3, "Need at least 3 feeds");
-        
+
         int256[] memory prices = new int256[](feeds.length);
-        
+
         for (uint256 i = 0; i < feeds.length; i++) {
             AggregatorV3Interface feed = AggregatorV3Interface(feeds[i]);
             (, int256 price,, uint256 updatedAt,) = feed.latestRoundData();
-            
+
             require(updatedAt > block.timestamp - 1 hours, "Stale price");
             require(price > 0, "Invalid price");
-            
+
             prices[i] = price;
         }
-        
+
         // Calculate median (more robust than average)
         return median(prices);
     }
@@ -835,7 +829,7 @@ contract VulnerableDAO {
     // ❌ Can run out of gas if too many members
     function distributeRewards() external {
         uint256 rewardPerMember = address(this).balance / members.length;
-        
+
         for (uint256 i = 0; i < members.length; i++) {
             payable(members[i]).transfer(rewardPerMember);
         }
@@ -859,10 +853,10 @@ contract SecureDAO {
     // ✅ Update rewards mapping instead of transferring
     function distributeRewards() external {
         require(block.timestamp > lastDistribution + 1 days);
-        
+
         uint256 rewardPerMember = address(this).balance / totalMembers;
         lastDistribution = block.timestamp;
-        
+
         // Store reward amount for each member to claim
         // (actual distribution done off-chain or in batches)
     }
@@ -872,7 +866,7 @@ contract SecureDAO {
         require(members[msg.sender]);
         uint256 amount = rewards[msg.sender];
         require(amount > 0);
-        
+
         rewards[msg.sender] = 0;
         payable(msg.sender).transfer(amount);
     }
@@ -889,12 +883,12 @@ contract VulnerableAuction {
 
     function bid() external payable {
         require(msg.value > highestBid);
-        
+
         // ❌ If transfer fails, entire function reverts
         if (highestBidder != address(0)) {
             payable(highestBidder).transfer(highestBid);
         }
-        
+
         highestBidder = msg.sender;
         highestBid = msg.value;
     }
@@ -903,11 +897,11 @@ contract VulnerableAuction {
 // Attacker prevents others from bidding
 contract MaliciousContract {
     VulnerableAuction public auction;
-    
+
     function attack() external payable {
         auction.bid{value: msg.value}();
     }
-    
+
     // ❌ Revert on receive, blocking refunds
     receive() external payable {
         revert("DoS attack");
@@ -922,12 +916,12 @@ contract SecureAuction {
 
     function bid() external payable {
         require(msg.value > highestBid);
-        
+
         // ✅ Store refund instead of sending immediately
         if (highestBidder != address(0)) {
             pendingReturns[highestBidder] += highestBid;
         }
-        
+
         highestBidder = msg.sender;
         highestBid = msg.value;
     }
@@ -936,9 +930,9 @@ contract SecureAuction {
     function withdraw() external {
         uint256 amount = pendingReturns[msg.sender];
         require(amount > 0);
-        
+
         pendingReturns[msg.sender] = 0;
-        
+
         (bool success, ) = payable(msg.sender).call{value: amount}("");
         require(success);
     }
@@ -955,11 +949,11 @@ contract SecureAuction {
 // ❌ VULNERABLE: Rounding to zero
 contract VulnerableStaking {
     uint256 public rewardRate = 5; // 5% APY
-    
-    function calculateReward(uint256 staked, uint256 duration) 
-        public 
-        pure 
-        returns (uint256) 
+
+    function calculateReward(uint256 staked, uint256 duration)
+        public
+        pure
+        returns (uint256)
     {
         // ❌ Small amounts round to zero
         return (staked * rewardRate * duration) / (100 * 365 days);
@@ -970,11 +964,11 @@ contract VulnerableStaking {
 contract SecureStaking {
     uint256 public constant PRECISION = 1e18;
     uint256 public rewardRate = 5 * PRECISION / 100; // 0.05 with 18 decimals
-    
-    function calculateReward(uint256 staked, uint256 duration) 
-        public 
-        view 
-        returns (uint256) 
+
+    function calculateReward(uint256 staked, uint256 duration)
+        public
+        view
+        returns (uint256)
     {
         // ✅ Maintains precision
         return (staked * rewardRate * duration) / (PRECISION * 365 days);
@@ -988,7 +982,7 @@ contract SecureStaking {
 // ❌ VULNERABLE: Incorrect comparison
 contract VulnerableVesting {
     mapping(address => uint256) public vestingEnd;
-    
+
     function withdraw() external {
         // ❌ Should use >= not >
         require(block.timestamp > vestingEnd[msg.sender], "Not vested");
@@ -999,7 +993,7 @@ contract VulnerableVesting {
 // ✅ SECURE: Correct comparison
 contract SecureVesting {
     mapping(address => uint256) public vestingEnd;
-    
+
     function withdraw() external {
         // ✅ Correct: unlocks exactly at vestingEnd
         require(block.timestamp >= vestingEnd[msg.sender], "Not vested");
@@ -1013,7 +1007,7 @@ contract SecureVesting {
 // ❌ VULNERABLE: Signature replay
 contract VulnerableMetaTx {
     mapping(address => bool) public executed;
-    
+
     function executeMetaTx(
         address to,
         uint256 value,
@@ -1022,19 +1016,19 @@ contract VulnerableMetaTx {
     ) external {
         bytes32 hash = keccak256(abi.encodePacked(to, value, data));
         address signer = recoverSigner(hash, signature);
-        
+
         // ❌ Same signature can be used on different chains
         require(!executed[signer], "Already executed");
         executed[signer] = true;
-        
+
         (bool success, ) = to.call{value: value}(data);
         require(success);
     }
-    
-    function recoverSigner(bytes32 hash, bytes memory signature) 
-        internal 
-        pure 
-        returns (address) 
+
+    function recoverSigner(bytes32 hash, bytes memory signature)
+        internal
+        pure
+        returns (address)
     {
         // Signature recovery implementation
         return address(0);
@@ -1045,11 +1039,11 @@ contract VulnerableMetaTx {
 contract SecureMetaTx {
     mapping(address => uint256) public nonces;
     uint256 public immutable chainId;
-    
+
     constructor() {
         chainId = block.chainid;
     }
-    
+
     function executeMetaTx(
         address to,
         uint256 value,
@@ -1058,45 +1052,45 @@ contract SecureMetaTx {
         bytes memory signature
     ) external {
         require(nonce == nonces[msg.sender]++, "Invalid nonce");
-        
+
         // ✅ Include nonce and chain ID in hash
         bytes32 hash = keccak256(abi.encodePacked(
-            to, 
-            value, 
-            data, 
-            nonce, 
+            to,
+            value,
+            data,
+            nonce,
             chainId,
             address(this)
         ));
-        
+
         address signer = recoverSigner(hash, signature);
         require(signer != address(0), "Invalid signature");
-        
+
         (bool success, ) = to.call{value: value}(data);
         require(success);
     }
-    
-    function recoverSigner(bytes32 hash, bytes memory signature) 
-        internal 
-        pure 
-        returns (address) 
+
+    function recoverSigner(bytes32 hash, bytes memory signature)
+        internal
+        pure
+        returns (address)
     {
         bytes32 ethSignedHash = keccak256(abi.encodePacked(
             "\x19Ethereum Signed Message:\n32",
             hash
         ));
-        
+
         (uint8 v, bytes32 r, bytes32 s) = splitSignature(signature);
         return ecrecover(ethSignedHash, v, r, s);
     }
-    
+
     function splitSignature(bytes memory sig)
         internal
         pure
         returns (uint8 v, bytes32 r, bytes32 s)
     {
         require(sig.length == 65);
-        
+
         assembly {
             r := mload(add(sig, 32))
             s := mload(add(sig, 64))
@@ -1116,7 +1110,7 @@ contract SecureMetaTx {
 // ❌ DANGEROUS: Optimizing away security checks
 contract DangerousOptimization {
     mapping(address => uint256) public balances;
-    
+
     function transfer(address to, uint256 amount) external {
         // ❌ Removed balance check for "gas optimization"
         balances[msg.sender] -= amount;
@@ -1127,11 +1121,11 @@ contract DangerousOptimization {
 // ✅ SECURE: Keep necessary checks
 contract SecureTransfer {
     mapping(address => uint256) public balances;
-    
+
     function transfer(address to, uint256 amount) external {
         // ✅ Essential security check
         require(balances[msg.sender] >= amount, "Insufficient balance");
-        
+
         balances[msg.sender] -= amount;
         balances[to] += amount;
     }
@@ -1193,10 +1187,7 @@ Low Severity:
 
 ```json
 {
-  "detectors_to_exclude": [
-    "naming-convention",
-    "solc-version"
-  ],
+  "detectors_to_exclude": ["naming-convention", "solc-version"],
   "filter_paths": "node_modules",
   "exclude_informational": false,
   "exclude_low": false,
@@ -1328,8 +1319,8 @@ contract TestToken {
 ```yaml
 testMode: property
 testLimit: 10000
-deployer: "0x30000"
-sender: ["0x10000", "0x20000", "0x30000"]
+deployer: '0x30000'
+sender: ['0x10000', '0x20000', '0x30000']
 format: text
 ```
 
@@ -1357,31 +1348,31 @@ methods {
 // Rule: Balance can't exceed total supply
 rule balanceUnderSupply(address user) {
     require balanceOf(user) <= totalSupply();
-    
+
     env e;
     address to;
     uint256 amount;
-    
+
     transfer(e, to, amount);
-    
+
     assert balanceOf(user) <= totalSupply();
 }
 
 // Rule: Transfer preserves total balance
 rule transferPreservesSum(address from, address to) {
     require from != to;
-    
+
     uint256 balanceFromBefore = balanceOf(from);
     uint256 balanceToBefore = balanceOf(to);
     uint256 sum = balanceFromBefore + balanceToBefore;
-    
+
     env e;
     uint256 amount;
     transfer(e, to, amount);
-    
+
     uint256 balanceFromAfter = balanceOf(from);
     uint256 balanceToAfter = balanceOf(to);
-    
+
     assert balanceFromAfter + balanceToAfter == sum;
 }
 
@@ -1537,31 +1528,31 @@ import "@openzeppelin/contracts/security/Pausable.sol";
 contract SecureToken is ERC20, Ownable, ReentrancyGuard, Pausable {
     // ✅ Use immutable for values set in constructor
     uint256 public immutable MAX_SUPPLY;
-    
+
     // ✅ Use constant for true constants
     uint256 public constant DECIMALS = 18;
-    
+
     // ✅ Events for all state changes
     event TokensMinted(address indexed to, uint256 amount);
     event TokensBurned(address indexed from, uint256 amount);
-    
+
     /// @notice Contract constructor
     /// @param maxSupply Maximum token supply
-    constructor(uint256 maxSupply) 
-        ERC20("Secure Token", "SEC") 
-        Ownable(msg.sender) 
+    constructor(uint256 maxSupply)
+        ERC20("Secure Token", "SEC")
+        Ownable(msg.sender)
     {
         // ✅ Input validation
         require(maxSupply > 0, "Max supply must be > 0");
         MAX_SUPPLY = maxSupply;
     }
-    
+
     /// @notice Mint new tokens
     /// @dev Only owner can mint, total supply cannot exceed max
     /// @param to Address to mint tokens to
     /// @param amount Amount of tokens to mint
-    function mint(address to, uint256 amount) 
-        external 
+    function mint(address to, uint256 amount)
+        external
         onlyOwner // ✅ Access control
         whenNotPaused // ✅ Pausable
     {
@@ -1569,37 +1560,37 @@ contract SecureToken is ERC20, Ownable, ReentrancyGuard, Pausable {
         require(to != address(0), "Cannot mint to zero address");
         require(amount > 0, "Amount must be > 0");
         require(totalSupply() + amount <= MAX_SUPPLY, "Exceeds max supply");
-        
+
         _mint(to, amount);
         emit TokensMinted(to, amount);
     }
-    
+
     /// @notice Burn tokens
     /// @param amount Amount of tokens to burn
-    function burn(uint256 amount) 
-        external 
+    function burn(uint256 amount)
+        external
         nonReentrant // ✅ Reentrancy protection
-        whenNotPaused 
+        whenNotPaused
     {
         require(amount > 0, "Amount must be > 0");
         require(balanceOf(msg.sender) >= amount, "Insufficient balance");
-        
+
         _burn(msg.sender, amount);
         emit TokensBurned(msg.sender, amount);
     }
-    
+
     /// @notice Pause contract
     /// @dev Only owner can pause
     function pause() external onlyOwner {
         _pause();
     }
-    
+
     /// @notice Unpause contract
     /// @dev Only owner can unpause
     function unpause() external onlyOwner {
         _unpause();
     }
-    
+
     // ✅ Override transfer to add pause functionality
     function _update(address from, address to, uint256 amount)
         internal
@@ -1614,106 +1605,102 @@ contract SecureToken is ERC20, Ownable, ReentrancyGuard, Pausable {
 ### Testing Best Practices
 
 ```javascript
-const { expect } = require("chai");
-const { ethers } = require("hardhat");
-const { loadFixture } = require("@nomicfoundation/hardhat-network-helpers");
+const { expect } = require('chai');
+const { ethers } = require('hardhat');
+const { loadFixture } = require('@nomicfoundation/hardhat-network-helpers');
 
-describe("SecureToken", function () {
-    // ✅ Use fixtures for clean test state
-    async function deployTokenFixture() {
-        const [owner, user1, user2] = await ethers.getSigners();
-        const maxSupply = ethers.parseEther("1000000");
-        
-        const Token = await ethers.getContractFactory("SecureToken");
-        const token = await Token.deploy(maxSupply);
-        
-        return { token, owner, user1, user2, maxSupply };
-    }
+describe('SecureToken', function () {
+  // ✅ Use fixtures for clean test state
+  async function deployTokenFixture() {
+    const [owner, user1, user2] = await ethers.getSigners();
+    const maxSupply = ethers.parseEther('1000000');
 
-    describe("Deployment", function () {
-        it("Should set the correct max supply", async function () {
-            const { token, maxSupply } = await loadFixture(deployTokenFixture);
-            expect(await token.MAX_SUPPLY()).to.equal(maxSupply);
-        });
+    const Token = await ethers.getContractFactory('SecureToken');
+    const token = await Token.deploy(maxSupply);
 
-        it("Should set the correct owner", async function () {
-            const { token, owner } = await loadFixture(deployTokenFixture);
-            expect(await token.owner()).to.equal(owner.address);
-        });
+    return { token, owner, user1, user2, maxSupply };
+  }
+
+  describe('Deployment', function () {
+    it('Should set the correct max supply', async function () {
+      const { token, maxSupply } = await loadFixture(deployTokenFixture);
+      expect(await token.MAX_SUPPLY()).to.equal(maxSupply);
     });
 
-    describe("Minting", function () {
-        it("Should mint tokens", async function () {
-            const { token, user1 } = await loadFixture(deployTokenFixture);
-            const amount = ethers.parseEther("100");
-            
-            await token.mint(user1.address, amount);
-            expect(await token.balanceOf(user1.address)).to.equal(amount);
-        });
+    it('Should set the correct owner', async function () {
+      const { token, owner } = await loadFixture(deployTokenFixture);
+      expect(await token.owner()).to.equal(owner.address);
+    });
+  });
 
-        it("Should emit TokensMinted event", async function () {
-            const { token, user1 } = await loadFixture(deployTokenFixture);
-            const amount = ethers.parseEther("100");
-            
-            await expect(token.mint(user1.address, amount))
-                .to.emit(token, "TokensMinted")
-                .withArgs(user1.address, amount);
-        });
+  describe('Minting', function () {
+    it('Should mint tokens', async function () {
+      const { token, user1 } = await loadFixture(deployTokenFixture);
+      const amount = ethers.parseEther('100');
 
-        it("Should reject minting over max supply", async function () {
-            const { token, user1, maxSupply } = await loadFixture(deployTokenFixture);
-            
-            await expect(token.mint(user1.address, maxSupply + 1n))
-                .to.be.revertedWith("Exceeds max supply");
-        });
-
-        it("Should reject minting from non-owner", async function () {
-            const { token, user1 } = await loadFixture(deployTokenFixture);
-            const amount = ethers.parseEther("100");
-            
-            await expect(token.connect(user1).mint(user1.address, amount))
-                .to.be.revertedWithCustomError(token, "OwnableUnauthorizedAccount");
-        });
-
-        it("Should reject minting when paused", async function () {
-            const { token, user1 } = await loadFixture(deployTokenFixture);
-            const amount = ethers.parseEther("100");
-            
-            await token.pause();
-            await expect(token.mint(user1.address, amount))
-                .to.be.revertedWithCustomError(token, "EnforcedPause");
-        });
+      await token.mint(user1.address, amount);
+      expect(await token.balanceOf(user1.address)).to.equal(amount);
     });
 
-    // ✅ Test edge cases
-    describe("Edge Cases", function () {
-        it("Should handle zero address validation", async function () {
-            const { token } = await loadFixture(deployTokenFixture);
-            const amount = ethers.parseEther("100");
-            
-            await expect(token.mint(ethers.ZeroAddress, amount))
-                .to.be.revertedWith("Cannot mint to zero address");
-        });
+    it('Should emit TokensMinted event', async function () {
+      const { token, user1 } = await loadFixture(deployTokenFixture);
+      const amount = ethers.parseEther('100');
 
-        it("Should handle zero amount validation", async function () {
-            const { token, user1 } = await loadFixture(deployTokenFixture);
-            
-            await expect(token.mint(user1.address, 0))
-                .to.be.revertedWith("Amount must be > 0");
-        });
+      await expect(token.mint(user1.address, amount)).to.emit(token, 'TokensMinted').withArgs(user1.address, amount);
     });
 
-    // ✅ Test gas usage
-    describe("Gas Usage", function () {
-        it("Should track gas for minting", async function () {
-            const { token, user1 } = await loadFixture(deployTokenFixture);
-            const amount = ethers.parseEther("100");
-            
-            const tx = await token.mint(user1.address, amount);
-            const receipt = await tx.wait();
-            console.log("Gas used for mint:", receipt.gasUsed.toString());
-        });
+    it('Should reject minting over max supply', async function () {
+      const { token, user1, maxSupply } = await loadFixture(deployTokenFixture);
+
+      await expect(token.mint(user1.address, maxSupply + 1n)).to.be.revertedWith('Exceeds max supply');
     });
+
+    it('Should reject minting from non-owner', async function () {
+      const { token, user1 } = await loadFixture(deployTokenFixture);
+      const amount = ethers.parseEther('100');
+
+      await expect(token.connect(user1).mint(user1.address, amount)).to.be.revertedWithCustomError(
+        token,
+        'OwnableUnauthorizedAccount'
+      );
+    });
+
+    it('Should reject minting when paused', async function () {
+      const { token, user1 } = await loadFixture(deployTokenFixture);
+      const amount = ethers.parseEther('100');
+
+      await token.pause();
+      await expect(token.mint(user1.address, amount)).to.be.revertedWithCustomError(token, 'EnforcedPause');
+    });
+  });
+
+  // ✅ Test edge cases
+  describe('Edge Cases', function () {
+    it('Should handle zero address validation', async function () {
+      const { token } = await loadFixture(deployTokenFixture);
+      const amount = ethers.parseEther('100');
+
+      await expect(token.mint(ethers.ZeroAddress, amount)).to.be.revertedWith('Cannot mint to zero address');
+    });
+
+    it('Should handle zero amount validation', async function () {
+      const { token, user1 } = await loadFixture(deployTokenFixture);
+
+      await expect(token.mint(user1.address, 0)).to.be.revertedWith('Amount must be > 0');
+    });
+  });
+
+  // ✅ Test gas usage
+  describe('Gas Usage', function () {
+    it('Should track gas for minting', async function () {
+      const { token, user1 } = await loadFixture(deployTokenFixture);
+      const amount = ethers.parseEther('100');
+
+      const tx = await token.mint(user1.address, amount);
+      const receipt = await tx.wait();
+      console.log('Gas used for mint:', receipt.gasUsed.toString());
+    });
+  });
 });
 ```
 
@@ -1751,4 +1738,4 @@ describe("SecureToken", function () {
 
 ---
 
-*Security is an ongoing process. Stay updated with latest vulnerabilities and best practices.*
+_Security is an ongoing process. Stay updated with latest vulnerabilities and best practices._
