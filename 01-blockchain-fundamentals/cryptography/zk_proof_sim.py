@@ -50,8 +50,22 @@ class ZKVerifier:
         return lhs == rhs
 
 
+def cheating_round(p, g, y, verifier):
+    """A prover without x guesses the challenge c' in advance and forges t = g^s * y^-c'.
+
+    The forgery passes only if the verifier happens to pick c == c', so it fails
+    almost every time: that is the protocol's soundness.
+    """
+    guess = random.randint(0, 2**10)
+    s = random.randint(1, p - 2)
+    t = (pow(g, s, p) * pow(y, -guess, p)) % p
+    c = verifier.challenge()
+    return pow(g, s, p) == (t * pow(y, c, p)) % p
+
+
 if __name__ == "__main__":
     print("--- Blockchain Mastery: Zero Knowledge Proof (Schnorr) ---")
+    random.seed(7)  # repeatable output
 
     # Public Parameters (Prime p, Generator g)
     # In reality, these are large primes.
@@ -83,7 +97,13 @@ if __name__ == "__main__":
     print("\nStep 4: Verification")
     result = verifier.verify(t, c, s)
 
-    if result:
-        print("\n[SUCCESS] Proof Verified! Peggy knows x.")
-    else:
-        print("\n[FAIL] Verification Failed.")
+    if not result:
+        raise SystemExit("[FAIL] Verification failed for an honest prover")
+    print("\n[SUCCESS] Proof Verified! Peggy knows x.")
+
+    # Soundness: a prover who doesn't know x must guess the challenge (1 in 1025)
+    rounds = 200
+    cheats = sum(cheating_round(p, g, prover.y, verifier) for _ in range(rounds))
+    print(f"\nCheating prover (no x) passed {cheats} of {rounds} rounds")
+    if cheats > 5:
+        raise SystemExit("[FAIL] A prover without the secret passed too often")

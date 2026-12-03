@@ -319,59 +319,59 @@ class EVM:
                 )
 
         elif opcode == Opcode.ADD:
-            b = self._pop()
             a = self._pop()
+            b = self._pop()
             self._push((a + b) & ((1 << 256) - 1))
 
         elif opcode == Opcode.MUL:
-            b = self._pop()
             a = self._pop()
+            b = self._pop()
             self._push((a * b) & ((1 << 256) - 1))
 
         elif opcode == Opcode.SUB:
+            a = self._pop()  # top of stack: the EVM computes top OP second
             b = self._pop()
-            a = self._pop()
             self._push((a - b) & ((1 << 256) - 1))
 
         elif opcode == Opcode.DIV:
-            b = self._pop()
             a = self._pop()
+            b = self._pop()
             if b == 0:
                 self._push(0)
             else:
                 self._push(a // b)
 
         elif opcode == Opcode.MOD:
-            b = self._pop()
             a = self._pop()
+            b = self._pop()
             if b == 0:
                 self._push(0)
             else:
                 self._push(a % b)
 
         elif opcode == Opcode.LT:
-            b = self._pop()
             a = self._pop()
+            b = self._pop()
             self._push(1 if a < b else 0)
 
         elif opcode == Opcode.GT:
-            b = self._pop()
             a = self._pop()
+            b = self._pop()
             self._push(1 if a > b else 0)
 
         elif opcode == Opcode.EQ:
-            b = self._pop()
             a = self._pop()
+            b = self._pop()
             self._push(1 if a == b else 0)
 
         elif opcode == Opcode.AND:
-            b = self._pop()
             a = self._pop()
+            b = self._pop()
             self._push(a & b)
 
         elif opcode == Opcode.OR:
-            b = self._pop()
             a = self._pop()
+            b = self._pop()
             self._push(a | b)
 
         elif opcode == Opcode.NOT:
@@ -775,12 +775,8 @@ def demo_evm_execution():
     ]
 
     print("  Instructions:")
-    print("    PUSH 5      ; stack: [5]")
-    print("    PUSH 3      ; stack: [5, 3]")
-    print("    PUSH 2      ; stack: [5, 3, 2]")
-    print("    MUL         ; stack: [5, 6]     (3 * 2)")
-    print("    ADD         ; stack: [11]        (5 + 6)")
-    print("    STOP")
+    for op, value in bytecode:
+        print(f"    {op.name}" + (f" {value}" if value is not None else ""))
     print()
 
     evm = EVM(gas_limit=1000)
@@ -805,6 +801,20 @@ def demo_evm_execution():
         print(f"  {op}: {cost} gas")
 
     print(f"  Total: {sum(gas_breakdown.values())} gas")
+    print()
+
+    # Check the run, so a broken opcode fails the script instead of printing a wrong number
+    assert state.stack == [11], state.stack
+    assert state.gas_used == sum(gas_breakdown.values()), state.gas_used
+
+    # Operand order: the EVM computes (top of stack) OP (second), so PUSH 3, PUSH 10, SUB is 10 - 3
+    print("[*] Operand order (PUSH 3, PUSH 10, op):")
+    expected = {Opcode.SUB: 7, Opcode.DIV: 3, Opcode.MOD: 1, Opcode.LT: 0, Opcode.GT: 1}
+    for op, want in expected.items():
+        result = EVM(gas_limit=1000).execute([(Opcode.PUSH, 3), (Opcode.PUSH, 10), (op, None), (Opcode.STOP, None)])
+        got = result.stack[-1]
+        print(f"  {op.name}: {got}")
+        assert got == want, f"{op.name} gave {got}, expected {want}"
     print()
 
 

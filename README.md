@@ -73,7 +73,7 @@ open 01-blockchain-fundamentals/cryptography/cryptography_guide.md
 | `ethereum-deep-dive/evm_simulator.py`           | A stack-based EVM running bytecode, ERC-20 and ERC-721        |
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt pytest
 python 01-blockchain-fundamentals/consensus-mechanisms/distributed_consensus.py
 pytest tests            # runs every script headless
 ```
