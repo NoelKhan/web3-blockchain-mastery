@@ -1,7 +1,7 @@
 # Packages the Python scripts import. tests/test_scripts_run.py runs every script with these.
-matplotlib>=3.9
-numpy>=2.0
-scipy>=1.13
+matplotlib>=3.11.2
+numpy>=2.5.5
+scipy>=1.18.1
 
 # Not needed by the scripts here, but useful for your own Web3 work in Python:
 # web3, eth-account, py-solc-x. The Solidity side uses Hardhat and Foundry
